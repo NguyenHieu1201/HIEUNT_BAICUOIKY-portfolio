@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Đăng nhập/Đăng ký - Bất động sản</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ============================================
+           LOGIN BUTTON (Demo)
+           ============================================ */
+        .login-btn {
+            background: linear-gradient(135deg, #f15a24, #ff6b3d);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(241, 90, 36, 0.3);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 90, 36, 0.4);
+        }
+        
+        /* ============================================
+           MODAL OVERLAY
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* ============================================
+           MODAL CONTENT
+           ============================================ */
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .modal-overlay.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        /* ============================================
+           MODAL HEADER
+           ============================================ */
+        .modal-header {
+            background: linear-gradient(135deg, #f15a24, #ff6b3d);
+            padding: 28px 24px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .modal-header h2 {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .modal-header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+        }
+        
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* ============================================
+           FORM WRAPPER
+           ============================================ */
+        .form-wrapper {
+            padding: 28px 24px;
+        }
+        
+        /* ============================================
+           AUTH FORMS
+           ============================================ */
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Form Group */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        /* Input Styles */
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #111827;
+            transition: all 0.2s ease;
+            background: #f9fafb;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #f15a24;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(241, 90, 36, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        /* Input with Icon */
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 16px;
+        }
+        
+        .input-with-icon .form-input {
+            padding-left: 44px;
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f15a24;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            font-size: 14px;
+            color: #6b7280;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+        
+        .checkbox-group a {
+            color: #f15a24;
+            text-decoration: none;
+        }
+        
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f15a24, #ff6b3d);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 90, 36, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Switch Form Link */
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .switch-form p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .switch-form a {
+            color: #f15a24;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password Match Error */
+        .password-error {
+            display: none;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+        
+        .password-error.show {
+            display: block;
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 480px) {
+            .modal-content {
+                max-width: 100%;
+                border-radius: 16px;
+            }
+            
+            .modal-header {
+                padding: 24px 20px;
+            }
+            
+            .modal-header h2 {
+                font-size: 22px;
+            }
+            
+            .form-wrapper {
+                padding: 24px 20px;
+            }
+            
+            .form-input {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+            
+            .submit-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Button (Demo) -->
+    <button id="btn-login" class="login-btn">
+        <i class="fas fa-sign-in-alt mr-2"></i>Đăng nhập
+    </button>
+
+    <!-- ============================================
+         MODAL AUTH
+         ============================================ -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button class="close-btn" id="close-modal">&times;</button>
+                <h2 id="modal-title">Đăng nhập</h2>
+                <p id="modal-subtitle">Chào mừng bạn quay lại!</p>
+            </div>
+            
+            <!-- Form Wrapper -->
+            <div class="form-wrapper">
+                <!-- ==================== LOGIN FORM ==================== -->
+                <form id="login-form" class="auth-form active">
+                    <!-- Email/Phone -->
+                    <div class="form-group">
+                        <label>Email hoặc số điện thoại</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="text" class="form-input" id="login-email" placeholder="Nhập email hoặc số điện thoại" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" class="form-input" id="login-password" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Remember Me + Forgot Password -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Ghi nhớ đăng nhập</label>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn">Đăng nhập</button>
+                    
+                    <!-- Switch to Register -->
+                    <div class="switch-form">
+                        <p>Chưa có tài khoản? <a id="switch-to-register">Đăng ký ngay</a></p>
+                    </div>
+                </form>
+
+                <!-- ==================== REGISTER FORM ==================== -->
+                <form id="register-form" class="auth-form">
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" class="form-input" id="register-name" placeholder="Nhập họ và tên" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label>Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="form-input" id="register-email" placeholder="Nhập email" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" class="form-input" id="register-phone" placeholder="Nhập số điện thoại" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" class="form-input" id="register-password" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label>Xác nhận mật khẩu</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" class="form-input" id="register-confirm-password" placeholder="Nhập lại mật khẩu" required>
+                        </div>
+                        <p class="password-error" id="password-error">Mật khẩu xác nhận không khớp!</p>
+                    </div>
+                    
+                    <!-- Terms Checkbox -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms-checkbox" required>
+                        <label for="terms-checkbox">Tôi đồng ý với <a href="#">điều khoản dịch vụ</a></label>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn">Đăng ký</button>
+                    
+                    <!-- Switch to Login -->
+                    <div class="switch-form">
+                        <p>Đã có tài khoản? <a id="switch-to-login">Đăng nhập</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        /**
+         * ========================================
+         * AUTH MODAL - JavaScript
+         * Chức năng:
+         * - Toggle login/register form
+         * - Remember me với localStorage
+         * - Submit form console.log
+         * ========================================
+         */
+        
+        // DOM Elements
+        const modal = document.getElementById('auth-modal');
+        const btnLogin = document.getElementById('btn-login');
+        const closeBtn = document.getElementById('close-modal');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        
+        // ==================== MODAL OPEN/CLOSE ====================
+        
+        // Mở modal khi click Đăng nhập
+        btnLogin.addEventListener('click', function() {
+            openModal();
+        });
+        
+        // Đóng modal khi click nút ×
+        closeBtn.addEventListener('click', function() {
+            closeModal();
+        });
+        
+        // Đóng modal khi click outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Đóng modal khi nhấn Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+        
+        // Hàm mở modal
+        function openModal() {
+            modal.classList.add('open');
+            // Focus vào input đầu tiên
+            setTimeout(() => {
+                document.getElementById('login-email').focus();
+            }, 300);
+        }
+        
+        // Hàm đóng modal
+        function closeModal() {
+            modal.classList.remove('open');
+            // Reset forms
+            loginForm.reset();
+            registerForm.reset();
+            document.getElementById('password-error').classList.remove('show');
+        }
+        
+        // ==================== TOGGLE LOGIN/REGISTER ====================
+        
+        // Chuyển sang form Đăng ký
+        switchToRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterForm();
+        });
+        
+        // Chuyển sang form Đăng nhập
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+        
+        // Hiển thị form Đăng nhập
+        function showLoginForm() {
+            loginForm.classList.add('active');
+            registerForm.classList.remove('active');
+            modalTitle.textContent = 'Đăng nhập';
+            modalSubtitle.textContent = 'Chào mừng bạn quay lại!';
+        }
+        
+        // Hiển thị form Đăng ký
+        function showRegisterForm() {
+            registerForm.classList.add('active');
+            loginForm.classList.remove('active');
+            modalTitle.textContent = 'Đăng ký tài khoản';
+            modalSubtitle.textContent = 'Tạo tài khoản để trải nghiệm tốt hơn!';
+        }
+        
+        // ==================== LOGIN SUBMIT ====================
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Lấy dữ liệu form
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            
+            // Console log dữ liệu (demo)
+            console.log('=== LOGIN SUBMIT ===');
+            console.log('Email/Phone:', email);
+            console.log('Password:', password);
+            console.log('Remember Me:', rememberMe);
+            
+            // Xử lý Remember Me với localStorage
+            if (rememberMe) {
+                localStorage.setItem('rememberMe', 'true');
+                console.log('✓ Đã lưu Remember Me vào localStorage');
+            } else {
+                localStorage.removeItem('rememberMe');
+            }
+            
+            // Demo: Thông báo thành công
+            alert('Đăng nhập thành công!\n\nDữ liệu đã được console.log');
+            
+            // Đóng modal
+            closeModal();
+        });
+        
+        // ==================== REGISTER SUBMIT ====================
+        
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Lấy dữ liệu form
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const termsAccepted = document.getElementById('terms-checkbox').checked;
+            
+            // Kiểm tra password khớp
+            if (password !== confirmPassword) {
+                document.getElementById('password-error').classList.add('show');
+                return;
+            } else {
+                document.getElementById('password-error').classList.remove('show');
+            }
+            
+            // Console log dữ liệu (demo)
+            console.log('=== REGISTER SUBMIT ===');
+            console.log('Họ tên:', name);
+            console.log('Email:', email);
+            console.log('Số điện thoại:', phone);
+            console.log('Mật khẩu:', password);
+            console.log('Xác nhận mật khẩu:', confirmPassword);
+            console.log('Đồng ý điều khoản:', termsAccepted);
+            
+            // Demo: Thông báo thành công
+            alert('Đăng ký thành công!\n\nDữ liệu đã được console.log');
+            
+            // Đóng modal và chuyển về login
+            closeModal();
+            showLoginForm();
+        });
+        
+        // ==================== CHECK REMEMBER ME ON LOAD ====================
+        
+        // Kiểm tra Remember Me khi trang load
+        window.addEventListener('DOMContentLoaded', function() {
+            const rememberMe = localStorage.getItem('rememberMe');
+            if (rememberMe === 'true') {
+                console.log('✓ Remember Me đang được bật');
+                document.getElementById('remember-me').checked = true;
+            }
+        });
+        
+        console.log('=== AUTH MODAL LOADED ===');
+        console.log('Hướng dẫn sử dụng:');
+        console.log('1. Click "Đăng nhập" để mở modal');
+        console.log('2. Click "Đăng ký ngay" để chuyển form');
+        console.log('3. Submit form để xem console.log');
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin tức bất động sản - Batdongsan.vn</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/header.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+    <link rel="stylesheet" href="../../assets/css/news-modern.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>Batdongsan.vn</h1>
+                </div>
+                <div class="header-actions">
+                    <a href="../../user/dashboard.html" class="btn btn-primary">Đăng nhập</a>
+                    <a href="../../user/post-property.html" class="btn btn-secondary">Đăng tin</a>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Trang chủ</a></li>
+                    <li class="dropdown">
+                        <a href="../buy/buy-list.html">Nhà đất bán <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../buy/buy-list.html?loai=can-ho">Bán căn hộ chung cư</a></li>
+                            <li><a href="../buy/buy-list.html?loai=nha-rieng">Bán nhà riêng</a></li>
+                            <li><a href="../buy/buy-list.html?loai=nha-mat-pho">Bán nhà mặt phố</a></li>
+                            <li><a href="../buy/buy-list.html?loai=dat">Bán đất</a></li>
+                            <li><a href="../buy/buy-list.html?loai=biet-thu">Bán biệt thự</a></li>
+                            <li><a href="../buy/buy-list.html?loai=nha-tro">Bán nhà trọ</a></li>
+                            <li><a href="../buy/buy-list.html?loai=shophouse">Bán shophouse</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="../rent/rent-list.html">Nhà đất cho thuê <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../rent/rent-list.html?loai=can-ho">Cho thuê căn hộ</a></li>
+                            <li><a href="../rent/rent-list.html?loai=nha-rieng">Cho thuê nhà riêng</a></li>
+                            <li><a href="../rent/rent-list.html?loai=van-phong">Cho thuê văn phòng</a></li>
+                            <li><a href="../rent/rent-list.html?loai=mat-bang">Cho thuê mặt bằng</a></li>
+                            <li><a href="../rent/rent-list.html?loai=phong-tro">Cho thuê phòng trọ</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../project/project-list.html">Dự án</a></li>
+                    <li class="dropdown active">
+                        <a href="news-list.html">Tin tức <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="news-list.html?chuyen-muc=thi-truong">Tin thị trường</a></li>
+                            <li><a href="news-list.html?chuyen-muc=phan-tich">Phân tích</a></li>
+                            <li><a href="news-list.html?chuyen-muc=chinh-sach">Chính sách</a></li>
+                            <li><a href="news-list.html?chuyen-muc=dau-tu">Đầu tư</a></li>
+                            <li><a href="news-list.html?chuyen-muc=phong-thuy">Phong thủy</a></li>
+                            <li><a href="news-list.html?chuyen-muc=thiet-ke">Thiết kế nhà</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../wiki/wiki.html">Wiki BĐS</a></li>
+                    <li><a href="../agent/agent-list.html">Danh bạ môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li><a href="../../index.html">Trang chủ</a></li>
+                    <li class="active">Tin tức bất động sản</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- News Filter Section -->
+    <section class="news-filter-section">
+        <div class="container">
+            <div class="filter-header">
+                <h1>Tin tức bất động sản</h1>
+                <div class="filter-actions">
+                    <span class="result-count">1,234 bài viết</span>
+                    <div class="sort-options">
+                        <select id="sort-select">
+                            <option value="newest">Mới nhất</option>
+                            <option value="oldest">Cũ nhất</option>
+                            <option value="views">Xem nhiều nhất</option>
+                            <option value="comments">Bình luận nhiều nhất</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-sidebar">
+                <div class="filter-panel">
+                    <h3>Bộ lọc tìm kiếm</h3>
+                    <form id="filter-form">
+                        <div class="filter-group">
+                            <label for="chuyen-muc">Chuyên mục</label>
+                            <select name="chuyen-muc" id="chuyen-muc">
+                                <option value="">Tất cả</option>
+                                <option value="thi-truong">Tin thị trường</option>
+                                <option value="phan-tich">Phân tích</option>
+                                <option value="chinh-sach">Chính sách</option>
+                                <option value="dau-tu">Đầu tư</option>
+                                <option value="phong-thuy">Phong thủy</option>
+                                <option value="thiet-ke">Thiết kế nhà</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="tac-gia">Tác giả</label>
+                            <select name="tac-gia" id="tac-gia">
+                                <option value="">Tất cả</option>
+                                <option value="admin">Admin</option>
+                                <option value="chuyen-gia">Chuyên gia</option>
+                                <option value="phong-vien">Phóng viên</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Thời gian</label>
+                            <div class="date-range">
+                                <input type="date" name="from-date" id="from-date">
+                                <span>đến</span>
+                                <input type="date" name="to-date" id="to-date">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Từ khóa</label>
+                            <input type="text" name="keyword" placeholder="Tìm theo từ khóa...">
+                        </div>
+                        
+                        <div class="filter-actions">
+                            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                            <button type="button" class="btn btn-outline" id="reset-filters">Xóa bộ lọc</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="sidebar-ads">
+                    <div class="ad-card">
+                        <h4>Quảng cáo</h4>
+                        <p>Tư vấn đầu tư</p>
+                        <span class="ad-price">Miễn phí</span>
+                        <a href="#" class="btn btn-secondary">Tư vấn ngay</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="news-list">
+                <!-- News Categories -->
+                <div class="news-categories">
+                    <h2>Chuyên mục nổi bật</h2>
+                    <div class="category-grid">
+                        <a href="news-list.html?chuyen-muc=thi-truong" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Tin thị trường</h3>
+                                <p>Cập nhật thị trường bất động sản</p>
+                                <span class="category-count">345 bài viết</span>
+                            </div>
+                        </a>
+                        
+                        <a href="news-list.html?chuyen-muc=phan-tich" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Phân tích</h3>
+                                <p>Phân tích chuyên sâu thị trường</p>
+                                <span class="category-count">156 bài viết</span>
+                            </div>
+                        </a>
+                        
+                        <a href="news-list.html?chuyen-muc=chinh-sach" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Chính sách</h3>
+                                <p>Chính sách mới về bất động sản</p>
+                                <span class="category-count">89 bài viết</span>
+                            </div>
+                        </a>
+                        
+                        <a href="news-list.html?chuyen-muc=dau-tu" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Đầu tư</h3>
+                                <p>Kinh nghiệm đầu tư bất động sản</p>
+                                <span class="category-count">234 bài viết</span>
+                            </div>
+                        </a>
+                        
+                        <a href="news-list.html?chuyen-muc=phong-thuy" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Phong thủy</h3>
+                                <p>Phong thủy nhà ở, văn phòng</p>
+                                <span class="category-count">167 bài viết</span>
+                            </div>
+                        </a>
+                        
+                        <a href="news-list.html?chuyen-muc=thiet-ke" class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-ruler-combined"></i>
+                            </div>
+                            <div class="category-info">
+                                <h3>Thiết kế nhà</h3>
+                                <p>Thiết kế nội thất, kiến trúc</p>
+                                <span class="category-count">243 bài viết</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Grid -->
+                <div class="news-grid" id="news-grid">
+                    <!-- Sample News Cards -->
+                    <div class="news-card">
+                        <div class="news-image">
+                            <img src="../../assets/images/news/news1/1.jpg" alt="Thị trường bất động sản">
+                            <div class="news-label">Mới</div>
+                            <div class="news-meta">
+                                <span class="news-category">Tin thị trường</span>
+                                <span class="news-author">Admin</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Thị trường bất động sản 2026: Cơ hội và thách thức</h3>
+                            <p class="news-date">01/03/2026</p>
+                            <p class="news-summary">Thị trường bất động sản đang có những dấu hiệu phục hồi tích cực sau giai đoạn khó khăn...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 1,234</span>
+                                <span><i class="fas fa-comment"></i> 45</span>
+                                <span><i class="fas fa-share"></i> 23</span>
+                            </div>
+                            <a href="news-detail.html?id=1" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <div class="news-image">
+<img src="../../assets/images/news/news1/2.jpg" alt="Chính sách mới">
+                            <div class="news-label">Phân tích</div>
+                            <div class="news-meta">
+                                <span class="news-category">Chính sách</span>
+                                <span class="news-author">Chuyên gia</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Chính sách mới hỗ trợ người mua nhà lần đầu</h3>
+                            <p class="news-date">28/02/2026</p>
+                            <p class="news-summary">Chính phủ vừa ban hành chính sách mới nhằm hỗ trợ người mua nhà lần đầu...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 2,345</span>
+                                <span><i class="fas fa-comment"></i> 67</span>
+                                <span><i class="fas fa-share"></i> 34</span>
+                            </div>
+                            <a href="news-detail.html?id=2" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <div class="news-image">
+<img src="../../assets/images/news/news1/3.jpg" alt="Phong thủy nhà ở">
+                            <div class="news-label">Phong thủy</div>
+                            <div class="news-meta">
+                                <span class="news-category">Phong thủy</span>
+                                <span class="news-author">Phóng viên</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Phong thủy nhà ở: Những điều cần biết</h3>
+                            <p class="news-date">25/02/2024</p>
+                            <p class="news-summary">Phong thủy nhà ở có ảnh hưởng lớn đến vận mệnh và tài lộc của gia chủ...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 1,567</span>
+                                <span><i class="fas fa-comment"></i> 23</span>
+                                <span><i class="fas fa-share"></i> 12</span>
+                            </div>
+                            <a href="news-detail.html?id=3" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <div class="news-image">
+<img src="../../assets/images/news/news1/4.jpg" alt="Đầu tư bất động sản">
+                            <div class="news-label">Đầu tư</div>
+                            <div class="news-meta">
+                                <span class="news-category">Đầu tư</span>
+                                <span class="news-author">Chuyên gia</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Kinh nghiệm đầu tư bất động sản hiệu quả</h3>
+                            <p class="news-date">20/02/2024</p>
+                            <p class="news-summary">Đầu tư bất động sản là một kênh đầu tư hấp dẫn nhưng cũng tiềm ẩn nhiều rủi ro...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 3,456</span>
+                                <span><i class="fas fa-comment"></i> 89</span>
+                                <span><i class="fas fa-share"></i> 45</span>
+                            </div>
+                            <a href="news-detail.html?id=4" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <div class="news-image">
+<img src="../../assets/images/news/news1/5.jpg" alt="Thiết kế nội thất">
+                            <div class="news-label">Thiết kế</div>
+                            <div class="news-meta">
+                                <span class="news-category">Thiết kế nhà</span>
+                                <span class="news-author">Admin</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Thiết kế nội thất hiện đại cho căn hộ nhỏ</h3>
+                            <p class="news-date">15/02/2024</p>
+                            <p class="news-summary">Thiết kế nội thất hiện đại giúp tận dụng tối đa không gian cho căn hộ nhỏ...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 2,789</span>
+                                <span><i class="fas fa-comment"></i> 34</span>
+                                <span><i class="fas fa-share"></i> 23</span>
+                            </div>
+                            <a href="news-detail.html?id=5" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <div class="news-image">
+<img src="../../assets/images/news/news1/1.jpg" alt="Dự án mới">
+                            <div class="news-label">Dự án</div>
+                            <div class="news-meta">
+                                <span class="news-category">Tin thị trường</span>
+                                <span class="news-author">Phóng viên</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3>Dự án mới hút khách đầu năm 2024</h3>
+                            <p class="news-date">10/02/2024</p>
+                            <p class="news-summary">Nhiều dự án bất động sản mới được ra mắt thị trường đầu năm 2024...</p>
+                            <div class="news-stats">
+                                <span><i class="fas fa-eye"></i> 1,890</span>
+                                <span><i class="fas fa-comment"></i> 56</span>
+                                <span><i class="fas fa-share"></i> 28</span>
+                            </div>
+                            <a href="news-detail.html?id=6" class="btn btn-primary">Đọc tiếp</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="page-btn prev"><i class="fas fa-chevron-left"></i></a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">4</a>
+                    <a href="#" class="page-btn">5</a>
+                    <a href="#" class="page-btn next"><i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Về chúng tôi</h3>
+                    <p>Batdongsan.vn - Website hàng đầu về bất động sản tại Việt Nam. Cung cấp thông tin chính xác, nhanh chóng và đầy đủ nhất về thị trường bất động sản.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="../../index.html">Trang chủ</a></li>
+                        <li><a href="../buy/buy-list.html">Nhà đất bán</a></li>
+                        <li><a href="../rent/rent-list.html">Nhà đất cho thuê</a></li>
+                        <li><a href="../project/project-list.html">Dự án</a></li>
+                        <li><a href="news-list.html">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên hệ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 750/1/3n, Nguyễn Kiệm, Đức Nhuận, quận Phú Nhuận, TP. Hồ Chí Minh</p>
+                    <p><i class="fas fa-phone"></i> 1900 6868</p>
+                    <p><i class="fas fa-envelope"></i> hotro@batdongsan.vn</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Theo dõi chúng tôi</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/NGUYENTRONGHIEU.NTH.me?locale=vi_VN"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/nguyentronghieu/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@hihi-ic5tm"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Batdongsan.vn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/news-enhanced.js"></script>
+</body>
+</html>

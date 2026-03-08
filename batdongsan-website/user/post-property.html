@@ -1,0 +1,526 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng tin bất động sản - HOME - Bất động sản</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
+    <link rel="stylesheet" href="../assets/css/auth-modern.css">
+    <link rel="stylesheet" href="../assets/css/user-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Auth Modal Overlay Styles */
+        .auth-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .auth-modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .auth-modal {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 420px;
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .auth-modal.open {
+            transform: translateY(0);
+        }
+        
+        .auth-form-input:focus {
+            outline: none;
+            border-color: #f97316;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+        }
+        
+        .auth-form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+        }
+        
+        .auth-message.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .auth-message.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="../index.html" title="Trở về trang chủ">
+                        <div class="logo-text">
+                            <span class="logo-main">HOME</span>
+                            <span class="logo-sub">Nơi để về</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <!-- User Info Container -->
+                    <div id="user-info-container" class="user-info-container">
+                        <button id="user-info-btn" class="user-info-btn">
+                            <div id="user-avatar" class="user-avatar">U</div>
+                            <span id="user-name" class="user-name">Username</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div id="user-dropdown" class="user-dropdown">
+                            <a href="dashboard.html" class="user-dropdown-item">
+                                <i class="fas fa-user"></i>
+                                Tài khoản của tôi
+                            </a>
+                            <a href="#" class="user-dropdown-item">
+                                <i class="fas fa-history"></i>
+                                Lịch sử đăng tin
+                            </a>
+                            <div id="logout-btn" class="user-dropdown-item logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Đăng xuất
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Login Button -->
+                    <button id="login-btn" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Đăng nhập
+                    </button>
+                    
+                    <a href="post-property.html" class="btn btn-secondary">Đăng tin</a>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li class="dropdown">
+                        <a href="../pages/buy/buy-list.html">Nhà đất bán <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../pages/buy/buy-list.html?loai=can-ho">Căn hộ chung cư</a></li>
+                            <li><a href="../pages/buy/buy-list.html?loai=nha-rieng">Nhà riêng</a></li>
+                            <li><a href="../pages/buy/buy-list.html?loai=dat">Đất</a></li>
+                            <li><a href="../pages/buy/buy-list.html?loai=biet-thu">Biệt thự</a></li>
+                            <li><a href="../pages/buy/buy-list.html?loai=shophouse">Shophouse</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="../pages/rent/rent-list.html">Cho thuê <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../pages/rent/rent-list.html?loai=can-ho">Căn hộ</a></li>
+                            <li><a href="../pages/rent/rent-list.html?loai=nha-rieng">Nhà riêng</a></li>
+                            <li><a href="../pages/rent/rent-list.html?loai=van-phong">Văn phòng</a></li>
+                            <li><a href="../pages/rent/rent-list.html?loai=mat-bang">Mặt bằng</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../pages/project/project-list.html">Dự án</a></li>
+                    <li><a href="../pages/news/news-list.html">Tin tức</a></li>
+                    <li><a href="../pages/wiki/wiki.html">Wiki BĐS</a></li>
+                    <li><a href="../pages/agent/agent-list.html">Môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="dashboard.html">Trang cá nhân</a></li>
+                    <li class="active">Đăng tin</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Post Property Form -->
+    <section class="post-property">
+        <div class="container">
+            <div class="post-header">
+                <h1>Đăng tin bất động sản</h1>
+                <p>Đăng tin nhanh chóng, dễ dàng và hiệu quả</p>
+            </div>
+            
+            <div class="post-layout">
+                <!-- Post Sidebar -->
+                <aside class="post-sidebar">
+                    <div class="post-guidelines">
+                        <h3><i class="fas fa-lightbulb"></i> Hướng dẫn đăng tin</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Điền đầy đủ thông tin</li>
+                            <li><i class="fas fa-check-circle"></i> Tải lên hình ảnh chất lượng</li>
+                            <li><i class="fas fa-check-circle"></i> Viết mô tả chi tiết</li>
+                            <li><i class="fas fa-check-circle"></i> Chọn danh mục phù hợp</li>
+                            <li><i class="fas fa-check-circle"></i> Kiểm tra trước khi đăng</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-ads">
+                        <div class="ad-card" style="background: linear-gradient(135deg, #f97316, #f59e0b); padding: 24px; border-radius: 16px; text-align: center; color: white;">
+                            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Gói VIP</h4>
+                            <p style="font-size: 14px; opacity: 0.9; margin-bottom: 12px;">Hiển thị nổi bật</p>
+                            <span style="display: block; font-size: 28px; font-weight: 700; margin-bottom: 16px;">99K<span style="font-size: 14px; font-weight: 400;">/tháng</span></span>
+                            <a href="#" style="display: inline-block; background: white; color: #f97316; padding: 10px 24px; border-radius: 8px; font-weight: 600; text-decoration: none;">Nâng cấp ngay</a>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Post Form -->
+                <div class="post-content">
+                    <form id="post-form" enctype="multipart/form-data">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h2>Thông tin cơ bản</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="property-type">Loại BĐS <span class="required">*</span></label>
+                                    <select name="property-type" id="property-type" required>
+                                        <option value="">Chọn loại BĐS</option>
+                                        <option value="can-ho">Căn hộ chung cư</option>
+                                        <option value="nha-rieng">Nhà riêng</option>
+                                        <option value="nha-mat-pho">Nhà mặt phố</option>
+                                        <option value="dat">Đất</option>
+                                        <option value="biet-thu">Biệt thự</option>
+                                        <option value="nha-tro">Nhà trọ</option>
+                                        <option value="shophouse">Shophouse</option>
+                                        <option value="van-phong">Văn phòng</option>
+                                        <option value="mat-bang">Mặt bằng</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="transaction-type">Loại giao dịch <span class="required">*</span></label>
+                                    <select name="transaction-type" id="transaction-type" required>
+                                        <option value="">Chọn loại giao dịch</option>
+                                        <option value="ban">Bán</option>
+                                        <option value="cho-thue">Cho thuê</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="title">Tiêu đề tin đăng <span class="required">*</span></label>
+                                    <input type="text" name="title" id="title" placeholder="Nhập tiêu đề tin đăng" required maxlength="100">
+                                    <small class="char-count">0/100 ký tự</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="price">Giá <span class="required">*</span></label>
+                                    <div class="price-input">
+                                        <input type="number" name="price" id="price" placeholder="Nhập giá" required min="0">
+                                        <select name="price-unit" id="price-unit">
+                                            <option value="vnd">VNĐ</option>
+                                            <option value="trieu">Triệu</option>
+                                            <option value="ty">Tỷ</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="area">Diện tích <span class="required">*</span></label>
+                                    <div class="area-input">
+                                        <input type="number" name="area" id="area" placeholder="Nhập diện tích" required min="0">
+                                        <span class="unit">m²</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Information -->
+                        <div class="form-section">
+                            <h2>Thông tin vị trí</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="province">Tỉnh/TP <span class="required">*</span></label>
+                                    <select name="province" id="province" required>
+                                        <option value="">Chọn Tỉnh/TP</option>
+                                        <option value="hanoi">Hà Nội</option>
+                                        <option value="hcm">TP. Hồ Chí Minh</option>
+                                        <option value="danang">Đà Nẵng</option>
+                                        <option value="hainam">Hải Nam</option>
+                                        <option value="hungyen">Hưng Yên</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="district">Quận/Huyện <span class="required">*</span></label>
+                                    <select name="district" id="district" required>
+                                        <option value="">Chọn Quận/Huyện</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ward">Phường/Xã</label>
+                                    <input type="text" name="ward" id="ward" placeholder="Nhập Phường/Xã">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="address">Địa chỉ cụ thể <span class="required">*</span></label>
+                                    <input type="text" name="address" id="address" placeholder="Số nhà, đường..." required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Property Details -->
+                        <div class="form-section">
+                            <h2>Chi tiết BĐS</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bedrooms">Số phòng ngủ</label>
+                                    <input type="number" name="bedrooms" id="bedrooms" placeholder="Số phòng ngủ" min="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="bathrooms">Số phòng tắm</label>
+                                    <input type="number" name="bathrooms" id="bathrooms" placeholder="Số phòng tắm" min="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="floors">Số tầng</label>
+                                    <input type="number" name="floors" id="floors" placeholder="Số tầng" min="0">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="direction">Hướng nhà</label>
+                                    <select name="direction" id="direction">
+                                        <option value="">Chọn hướng</option>
+                                        <option value="dong">Đông</option>
+                                        <option value="tay">Tây</option>
+                                        <option value="nam">Nam</option>
+                                        <option value="bac">Bắc</option>
+                                        <option value="dong-bac">Đông Bắc</option>
+                                        <option value="tay-nam">Tây Nam</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="legal-status">Pháp lý</label>
+                                    <select name="legal-status" id="legal-status">
+                                        <option value="">Chọn pháp lý</option>
+                                        <option value="so-do">Sổ đỏ/ Sổ hồng</option>
+                                        <option value="giay-khac">Giấy tờ khác</option>
+                                        <option value="chua-co">Chưa có sổ</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="description">Mô tả chi tiết <span class="required">*</span></label>
+                                    <textarea name="description" id="description" placeholder="Mô tả chi tiết về BĐS..." rows="6" required></textarea>
+                                    <small class="char-count">0/2000 ký tự</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Media Upload -->
+                        <div class="form-section">
+                            <h2>Hình ảnh & Video</h2>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Hình ảnh <span class="required">*</span></label>
+                                    <div class="image-upload">
+                                        <input type="file" name="images" id="images" accept="image/*" multiple>
+                                        <div class="upload-area">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Kéo thả hoặc click để chọn ảnh</p>
+                                            <small>Tối đa 10 hình, mỗi hình max 5MB</small>
+                                        </div>
+                                        <div class="image-preview" id="image-preview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="video">Video</label>
+                                    <input type="file" name="video" id="video" accept="video/*">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h2>Thông tin liên hệ</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-name">Họ tên <span class="required">*</span></label>
+                                    <input type="text" name="contact-name" id="contact-name" placeholder="Nhập họ tên" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contact-phone">Điện thoại <span class="required">*</span></label>
+                                    <input type="tel" name="contact-phone" id="contact-phone" placeholder="Nhập số điện thoại" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-email">Email</label>
+                                    <input type="email" name="contact-email" id="contact-email" placeholder="Nhập email">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contact-address">Địa chỉ LH</label>
+                                    <input type="text" name="contact-address" id="contact-address" placeholder="Địa chỉ liên hệ">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-section" style="border-bottom: none;">
+                            <div class="form-row">
+                                <div class="form-group full-width" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                    <button type="submit" class="btn btn-primary btn-large">Đăng tin ngay</button>
+                                    <button type="button" class="btn btn-secondary" id="save-draft">Lưu nháp</button>
+                                    <button type="reset" class="btn" style="background: #6b7280; color: white; padding: 14px 24px; border-radius: 12px; border: none; font-weight: 600;">Nhập lại</button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-notice">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Tin đăng sẽ được kiểm duyệt trong 24h trước khi hiển thị</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Về chúng tôi</h3>
+                    <p>HOME - Bất động sản - Website hàng đầu về BĐS tại Việt Nam.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../pages/buy/buy-list.html">Nhà đất bán</a></li>
+                        <li><a href="../pages/rent/rent-list.html">Cho thuê</a></li>
+                        <li><a href="../pages/project/project-list.html">Dự án</a></li>
+                        <li><a href="../pages/wiki/wiki.html">Wiki BĐS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên hệ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i>750/1/3n Nguyễn Kiệm, Đức Nhuận, Quận Phú Nhuận, TP. Hồ Chí Minh</p>
+                    <p><i class="fas fa-phone"></i> 1900 6868</p>
+                    <p><i class="fas fa-envelope"></i> hotro@home.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Theo dõi</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/NGUYENTRONGHIEU.NTH.me?locale=vi_VN"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.youtube.com/@hihi-ic5tm"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/heiuss05/"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HOME - Bất động sản. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal-overlay" class="auth-modal-overlay">
+        <div class="auth-modal" style="max-width: 420px; border-radius: 16px;">
+            <div class="auth-modal-header" style="background: linear-gradient(135deg, #f97316, #f59e0b); padding: 24px; border-radius: 16px 16px 0 0; position: relative;">
+                <h2 style="color: white; font-size: 22px; font-weight: 700; margin: 0;">Đăng nhập tài khoản</h2>
+                <button class="auth-modal-close" aria-label="Đóng" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="auth-modal-body" style="padding: 28px;">
+                <div id="auth-message" class="auth-message" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; font-weight: 600;"></div>
+                
+                <form id="auth-form" novalidate>
+                    <div class="auth-form-group" style="margin-bottom: 20px;">
+                        <label for="username" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">Tên đăng nhập</label>
+                        <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập" required style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; color: #111827; transition: all 0.2s;">
+                    </div>
+                    
+                    <div class="auth-form-group" style="margin-bottom: 20px;">
+                        <label for="password" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">Mật khẩu</label>
+                        <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; color: #111827;">
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+                        <input type="checkbox" id="remember-me" style="width: 18px; height: 18px; accent-color: #f97316;">
+                        <label for="remember-me" style="font-size: 14px; color: #6b7280;">Ghi nhớ đăng nhập</label>
+                    </div>
+                    
+                    <button type="submit" style="width: 100%; background: linear-gradient(135deg, #f97316, #f59e0b); color: white; padding: 14px 24px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;">
+                        Đăng nhập
+                    </button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px; color: #6b7280; font-size: 14px;">
+                    Demo: user / 123456
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/post-property.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = Auth.getStoredUser();
+            if (!user || user.isLoggedIn !== true) {
+                Auth.showAuthRequiredMessage();
+            } else {
+                Auth.showUserUI(user);
+            }
+        });
+    </script>
+</body>
+</html>
+
+

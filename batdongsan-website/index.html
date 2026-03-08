@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME - Bất động sản</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        #auth-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        #auth-modal-overlay.open { display: flex; opacity: 1; }
+        .auth-modal { background: white; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); width: 100%; max-width: 28rem; margin: 1rem; overflow: hidden; transform: scale(0.95) translateY(20px); transition: transform 0.3s ease; }
+        .auth-modal.open { transform: scale(1) translateY(0); }
+        .auth-input { transition: all 0.2s ease; }
+        .auth-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
+        .auth-submit-btn { background: linear-gradient(135deg,#f97316,#ea580c); transition: all 0.2s ease; }
+        .auth-submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(249,115,22,0.4); }
+        .auth-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        .spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #auth-message { display: none; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; margin-bottom: 1rem; }
+        #auth-message.error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+        #auth-message.success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        #user-dropdown { display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: white; border-radius: 0.75rem; box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-width: 200px; z-index: 1000; }
+        #user-dropdown.show { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <header class="bg-gradient-to-r from-orange-500 to-orange-600 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center gap-3 no-underline">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                        <i class="fas fa-home text-orange-500 text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-xl font-bold text-white block tracking-wide">HOME</span>
+                        <span class="text-[10px] text-orange-200 uppercase tracking-widest">Bất động sản</span>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center justify-center flex-1 px-4 gap-1">
+                    <a href="index.html" class="px-4 py-2 text-white hover:bg-white/20 rounded-lg transition font-medium text-base no-underline">Trang chủ</a>
+                    <div class="relative group">
+                        <button class="px-4 py-2 text-white hover:bg-white/20 rounded-lg flex items-center gap-1 font-medium text-base">Nhà đất bán <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-100">
+                            <a href="pages/buy/buy-list.html?loai=can-ho" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-t-2xl font-medium text-sm no-underline">Căn hộ chung cư</a>
+                            <a href="pages/buy/buy-list.html?loai=nha-rieng" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium text-sm no-underline">Nhà riêng</a>
+                            <a href="pages/buy/buy-list.html?loai=dat" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium text-sm no-underline">Đất</a>
+                            <a href="pages/buy/buy-list.html?loai=biet-thu" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-b-2xl font-medium text-sm no-underline">Biệt thự</a>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <button class="px-4 py-2 text-white hover:bg-white/20 rounded-lg flex items-center gap-1 font-medium text-base">Cho thuê <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div class="absolute top-full left-0 mt-2 w-52 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-100">
+                            <a href="pages/rent/rent-list.html?loai=can-ho" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-t-2xl font-medium text-sm no-underline">Căn hộ</a>
+                            <a href="pages/rent/rent-list.html?loai=nha-rieng" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium text-sm no-underline">Nhà riêng</a>
+                            <a href="pages/rent/rent-list.html?loai=van-phong" class="block px-5 py-3.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-b-2xl font-medium text-sm no-underline">Văn phòng</a>
+                        </div>
+                    </div>
+                    <a href="pages/project/project-list.html" class="px-4 py-2 text-white hover:bg-white/20 rounded-lg transition font-medium text-base no-underline">Dự án</a>
+                    <a href="pages/news/news-list.html" class="px-4 py-2 text-white hover:bg-white/20 rounded-lg transition font-medium text-base no-underline">Tin tức</a>
+                    <a href="pages/wiki/wiki.html" class="px-4 py-2 text-white hover:bg-white/20 rounded-lg transition font-medium text-base no-underline">Wiki BĐS</a>
+                    <a href="pages/agent/agent-list.html" class="px-4 py-2 text-white hover:bg-white/20 rounded-lg transition font-medium text-base no-underline">Môi giới</a>
+                </nav>
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 text-white hover:bg-white/20 rounded-lg"><i class="fas fa-bars text-xl"></i></button>
+                <div class="hidden lg:flex items-center gap-3">
+                    <button id="register-btn" class="flex items-center gap-2 px-5 py-2.5 bg-white text-orange-600 font-semibold rounded-xl hover:bg-gray-100 transition shadow-sm text-base"><i class="fas fa-user-plus"></i><span>Đăng ký</span></button>
+                    <div id="user-info-container" class="relative hidden">
+                        <button id="user-info-btn" class="flex items-center gap-2.5 px-3 py-2 rounded-full hover:bg-white/20 transition">
+                            <div id="user-avatar" class="w-8 h-8 bg-white text-orange-600 rounded-full flex items-center justify-center font-bold">U</div>
+                            <span id="user-name" class="text-white font-medium">User</span>
+                            <i class="fas fa-chevron-down text-white text-xs"></i>
+                        </button>
+                        <div id="user-dropdown" class="py-2">
+                            <a href="user/dashboard.html" class="flex items-center gap-3 px-5 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600 no-underline"><i class="fas fa-user w-4"></i><span class="text-sm">Tài khoản</span></a>
+                            <a href="user/post-property.html" class="flex items-center gap-3 px-5 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600 no-underline"><i class="fas fa-plus-circle w-4"></i><span class="text-sm">Đăng tin</span></a>
+                            <hr class="my-2 border-gray-100">
+                            <button id="logout-btn" class="w-full flex items-center gap-3 px-5 py-3 text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt w-4"></i><span class="text-sm font-medium">Đăng xuất</span></button>
+                        </div>
+                    </div>
+                    <button id="login-btn" class="flex items-center gap-2 px-5 py-2.5 bg-white text-orange-600 font-semibold rounded-xl hover:bg-gray-100 transition shadow-sm text-base no-underline"><i class="fas fa-sign-in-alt"></i><span>Đăng nhập</span></button>
+                    <a href="user/post-property.html" class="flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition shadow-sm text-base no-underline"><i class="fas fa-plus"></i><span>Đăng tin</span></a>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-orange-600 border-t border-orange-400">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html" class="block px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium no-underline">Trang chủ</a>
+                <div class="relative group">
+                    <button class="w-full text-left px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium flex justify-between items-center no-underline">Nhà đất bán <i class="fas fa-chevron-down"></i></button>
+                    <div class="hidden group-hover:block pl-4">
+                        <a href="pages/buy/buy-list.html?loai=can-ho" class="block px-6 py-2.5 text-orange-100 hover:bg-white/10 no-underline">Căn hộ</a>
+                        <a href="pages/buy/buy-list.html?loai=nha-rieng" class="block px-6 py-2.5 text-orange-100 hover:bg-white/10 no-underline">Nhà riêng</a>
+                        <a href="pages/buy/buy-list.html?loai=dat" class="block px-6 py-2.5 text-orange-100 hover:bg-white/10 no-underline">Đất</a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <button class="w-full text-left px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium flex justify-between items-center no-underline">Cho thuê <i class="fas fa-chevron-down"></i></button>
+                    <div class="hidden group-hover:block pl-4">
+                        <a href="pages/rent/rent-list.html?loai=can-ho" class="block px-6 py-2.5 text-orange-100 hover:bg-white/10 no-underline">Căn hộ</a>
+                        <a href="pages/rent/rent-list.html?loai=nha-rieng" class="block px-6 py-2.5 text-orange-100 hover:bg-white/10 no-underline">Nhà riêng</a>
+                    </div>
+                </div>
+                <a href="pages/project/project-list.html" class="block px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium no-underline">Dự án</a>
+                <a href="pages/news/news-list.html" class="block px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium no-underline">Tin tức</a>
+                <a href="pages/wiki/wiki.html" class="block px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium no-underline">Wiki BĐS</a>
+                <a href="pages/agent/agent-list.html" class="block px-4 py-3.5 text-white hover:bg-white/20 rounded-xl font-medium no-underline">Môi giới</a>
+                <div class="flex gap-2 pt-3 border-t border-orange-400">
+                    <button id="login-btn-mobile" class="flex-1 bg-white text-orange-600 font-semibold py-3 rounded-xl text-base">Đăng nhập</button>
+                    <a href="user/post-property.html" class="flex-1 bg-gray-900 text-white font-semibold py-3 rounded-xl text-base text-center no-underline">Đăng tin</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Banner Section -->
+    <section class="relative h-[500px] md:h-[600px] overflow-hidden">
+        <img src="assets/images/panner/1.png" alt="Banner Bất động sản" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">Tìm kiếm bất động sản mơ ước</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">Trên 100.000 tin đăng được cập nhật mỗi ngày</p>
+                <form action="pages/buy/buy-list.html" method="GET" class="bg-white p-5 md:p-6 rounded-3xl shadow-2xl max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select name="tinh" class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-4 focus:ring-orange-100 focus:outline-none bg-white text-gray-700 text-base font-medium">
+                            <option value="">Tỉnh/TP</option>
+                            <option value="hanoi">Hà Nội</option>
+                            <option value="hcm">TP.HCM</option>
+                            <option value="danang">Đà Nẵng</option>
+                            <option value="cantho">Cần Thơ</option>
+                            <option value="haiphong">Hải Phòng</option>
+                        </select>
+                        <select name="huyen" class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-4 focus:ring-orange-100 focus:outline-none bg-white text-gray-700 text-base font-medium">
+                            <option value="">Quận/Huyện</option>
+                            <optgroup label="TP. Hồ Chí Minh">
+                                <option value="quan-1">Quận 1</option>
+                                <option value="quan-3">Quận 3</option>
+                                <option value="quan-7">Quận 7</option>
+                                <option value="quan-9">Quận 9</option>
+                                <option value="binh-thanh">Quận Bình Thạnh</option>
+                                <option value="thu-duc">TP. Thủ Đức</option>
+                            </optgroup>
+                            <optgroup label="Hà Nội">
+                                <option value="quan-ba-dinh">Quận Ba Đình</option>
+                                <option value="quan-cau-giay">Quận Cầu Giấy</option>
+                                <option value="quan-dong-da">Quận Đống Đa</option>
+                                <option value="quan-thanh-xuan">Quận Thanh Xuân</option>
+                            </optgroup>
+                            <optgroup label="Đà Nẵng">
+                                <option value="hai-chau">Quận Hải Châu</option>
+                                <option value="cam-le">Quận Cẩm Lệ</option>
+                                <option value="lien-chieu">Quận Liên Chiểu</option>
+                            </optgroup>
+                        </select>
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-lg"><i class="fas fa-search text-lg"></i><span>Tìm kiếm</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Danh mục nhanh</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="pages/buy/buy-list.html?loai=can-ho" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-building text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Căn hộ</span>
+                </a>
+                <a href="pages/buy/buy-list.html?loai=nha-rieng" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-home text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Nhà riêng</span>
+                </a>
+                <a href="pages/buy/buy-list.html?loai=dat" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-map text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Đất nền</span>
+                </a>
+                <a href="pages/rent/rent-list.html?loai=can-ho" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-bed text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Cho thuê</span>
+                </a>
+                <a href="pages/rent/rent-list.html?loai=van-phong" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-briefcase text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Văn phòng</span>
+                </a>
+                <a href="pages/rent/rent-list.html?loai=mat-bang" class="group bg-gray-50 hover:bg-orange-50 border-2 border-transparent hover:border-orange-200 rounded-2xl p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 no-underline">
+                    <div class="w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300"><i class="fas fa-store text-orange-600 group-hover:text-white text-2xl"></i></div>
+                    <span class="font-semibold text-gray-700 group-hover:text-orange-600 text-base block">Mặt bằng</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">Bất động sản nổi bật</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] overflow-hidden border border-gray-100">
+                    <div class="relative h-56 bg-gray-200"><img src="assets/images/properties/properties1/1.png" alt="Căn hộ" class="w-full h-full object-cover"><span class="absolute top-4 right-4 bg-green-500 text-white text-sm font-bold px-4 py-1.5 rounded-full">Mới</span></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-4 line-clamp-2 leading-snug">Căn hộ cao cấp 3PN, Quận 1</h3>
+                        <div class="flex items-center justify-between mb-4"><span class="text-2xl font-bold text-orange-600">3.5 tỷ</span><span class="text-gray-500 font-medium">85 m²</span></div>
+                        <div class="flex items-center gap-2 text-gray-500 mb-5"><i class="fas fa-map-marker-alt text-orange-500"></i><span class="font-medium">Quận 1, TP.HCM</span></div>
+                        <a href="pages/buy/property-detail.html?id=1" class="block w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-center font-bold py-4 rounded-2xl transition-all duration-300 no-underline">Xem chi tiết</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] overflow-hidden border border-gray-100">
+                    <div class="relative h-56 bg-gray-200"><img src="assets/images/properties/properties2/1.jpg" alt="Nhà phố" class="w-full h-full object-cover"><span class="absolute top-4 right-4 bg-red-500 text-white text-sm font-bold px-4 py-1.5 rounded-full">Hot</span></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-4 line-clamp-2 leading-snug">Nhà phố 4 tầng, mặt tiền</h3>
+                        <div class="flex items-center justify-between mb-4"><span class="text-2xl font-bold text-orange-600">8.2 tỷ</span><span class="text-gray-500 font-medium">120 m²</span></div>
+                        <div class="flex items-center gap-2 text-gray-500 mb-5"><i class="fas fa-map-marker-alt text-orange-500"></i><span class="font-medium">Quận 3, TP.HCM</span></div>
+                        <a href="pages/buy/property-detail.html?id=2" class="block w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-center font-bold py-4 rounded-2xl transition-all duration-300 no-underline">Xem chi tiết</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] overflow-hidden border border-gray-100">
+                    <div class="relative h-56 bg-gray-200"><img src="assets/images/properties/properties3/1.jpg" alt="Đất nền" class="w-full h-full object-cover"><span class="absolute top-4 right-4 bg-orange-500 text-white text-sm font-bold px-4 py-1.5 rounded-full">Giảm giá</span></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-4 line-clamp-2 leading-snug">Đất nền khu dân cư, sổ đỏ</h3>
+                        <div class="flex items-center justify-between mb-4"><span class="text-2xl font-bold text-orange-600">1.2 tỷ</span><span class="text-gray-500 font-medium">100 m²</span></div>
+                        <div class="flex items-center gap-2 text-gray-500 mb-5"><i class="fas fa-map-marker-alt text-orange-500"></i><span class="font-medium">Thủ Đức, TP.HCM</span></div>
+                        <a href="pages/buy/property-detail.html?id=3" class="block w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-center font-bold py-4 rounded-2xl transition-all duration-300 no-underline">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">Dự án nổi bật</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border-2 border-gray-100 rounded-3xl overflow-hidden hover:shadow-2xl transition-shadow">
+                    <div class="h-64 bg-gray-200"><img src="assets/images/projects/project1/1.jpg" alt="Vinhomes" class="w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-3">Vinhomes Grand Park</h3>
+                        <p class="text-orange-600 font-semibold mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Quận 9, TP.HCM</p>
+                        <p class="text-gray-500 mb-5 font-medium">Chủ đầu tư: Vingroup</p>
+                        <a href="pages/project/project-detail.html?id=1" class="inline-block bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-3.5 px-8 rounded-2xl transition-all duration-300 no-underline">Xem dự án</a>
+                    </div>
+                </div>
+                <div class="bg-white border-2 border-gray-100 rounded-3xl overflow-hidden hover:shadow-2xl transition-shadow">
+                    <div class="h-64 bg-gray-200"><img src="assets/images/projects/project2/1.jpg" alt="Sunshine" class="w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-3">Sunshine City</h3>
+                        <p class="text-orange-600 font-semibold mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Cầu Giấy, Hà Nội</p>
+                        <p class="text-gray-500 mb-5 font-medium">Chủ đầu tư: Sunshine Group</p>
+                        <a href="pages/project/project-detail.html?id=2" class="inline-block bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-3.5 px-8 rounded-2xl transition-all duration-300 no-underline">Xem dự án</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">Tin tức thị trường</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-shadow overflow-hidden border border-gray-100">
+                    <div class="h-52 bg-gray-200"><img src="assets/images/news/news1/1.jpg" alt="Tin tức" class="w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 line-clamp-2">Thị trường BĐS 2026: Cơ hội và thách thức</h3>
+                        <p class="text-gray-500 mb-3 font-medium">01/03/2026</p>
+                        <p class="text-gray-600 mb-5 line-clamp-2">Thị trường đang có dấu hiệu phục hồi tích cực...</p>
+                        <a href="pages/news/news-detail.html?id=1" class="text-orange-600 font-bold hover:text-orange-700 text-base no-underline">Đọc tiếp <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-shadow overflow-hidden border border-gray-100">
+                    <div class="h-52 bg-gray-200"><img src="assets/images/news/news1/2.jpg" alt="Tin tức" class="w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 line-clamp-2">Chính sách mới hỗ trợ người mua nhà</h3>
+                        <p class="text-gray-500 mb-3 font-medium">28/02/2026</p>
+                        <p class="text-gray-600 mb-5 line-clamp-2">Chính phủ ban hành chính sách hỗ trợ...</p>
+                        <a href="pages/news/news-detail.html?id=2" class="text-orange-600 font-bold hover:text-orange-700 text-base no-underline">Đọc tiếp <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-shadow overflow-hidden border border-gray-100">
+                    <div class="h-52 bg-gray-200"><img src="assets/images/news/news1/3.jpg" alt="Tin tức" class="w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 line-clamp-2">Phong thủy nhà ở: Những điều cần biết</h3>
+                        <p class="text-gray-500 mb-3 font-medium">25/02/2026</p>
+                        <p class="text-gray-600 mb-5 line-clamp-2">Phong thủy ảnh hưởng lớn đến vận mệnh...</p>
+                        <a href="pages/news/news-detail.html?id=3" class="text-orange-600 font-bold hover:text-orange-700 text-base no-underline">Đọc tiếp <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-gray-900 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <div><h3 class="font-bold text-xl mb-5">Về chúng tôi</h3><p class="text-gray-400 text-base leading-relaxed">HOME - Bất động sản - Website hàng đầu tại Việt Nam.</p></div>
+                <div><h3 class="font-bold text-xl mb-5">Liên kết</h3><ul class="space-y-3 text-gray-400"><li><a href="index.html" class="hover:text-orange-400 transition text-base no-underline block">Trang chủ</a></li><li><a href="pages/buy/buy-list.html" class="hover:text-orange-400 transition text-base no-underline block">Nhà đất bán</a></li><li><a href="pages/rent/rent-list.html" class="hover:text-orange-400 transition text-base no-underline block">Cho thuê</a></li><li><a href="pages/project/project-list.html" class="hover:text-orange-400 transition text-base no-underline block">Dự án</a></li></ul></div>
+                <div><h3 class="font-bold text-xl mb-5">Liên hệ</h3><ul class="space-y-3 text-gray-400 text-base"><li><i class="fas fa-map-marker-alt mr-3 text-orange-500"></i>750/1/3n Nguyễn Kiệm, Đức Nhuận, quận Phú Nhuận, TP. Hồ Chí Minh</li><li><i class="fas fa-phone mr-3 text-orange-500"></i>1900 6868</li><li><i class="fas fa-envelope mr-3 text-orange-500"></i>hotro@home.com</li></ul></div>
+                <div><h3 class="font-bold text-xl mb-5">Theo dõi</h3><div class="flex gap-4"><a href="https://www.facebook.com/NGUYENTRONGHIEU.NTH.me?locale=vi_VN" class="w-12 h-12 bg-gray-800 hover:bg-orange-600 rounded-full flex items-center justify-center transition duration-300 no-underline"><i class="fab fa-facebook text-lg"></i></a><a href="https://studio.youtube.com/channel/UCt7J67d24fMDCzTCmmLl3cQ/videos/upload?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D" class="w-12 h-12 bg-gray-800 hover:bg-orange-600 rounded-full flex items-center justify-center transition duration-300 no-underline"><i class="fab fa-youtube text-lg"></i></a><a href="https://www.instagram.com/heiuss05/" class="w-12 h-12 bg-gray-800 hover:bg-orange-600 rounded-full flex items-center justify-center transition duration-300 no-underline"><i class="fab fa-instagram text-lg"></i></a></div></div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center"><p class="text-gray-500 text-base">&copy; 2026 HOME - Bất động sản. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <div id="auth-modal-overlay">
+        <div class="auth-modal">
+            <div class="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-5 relative">
+                <button id="auth-modal-close" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition border-0 cursor-pointer"><i class="fas fa-times"></i></button>
+                <h2 id="auth-modal-title" class="text-xl font-bold text-white pr-8">Đăng nhập tài khoản</h2>
+                <p class="text-white/80 text-sm mt-1" id="auth-modal-subtitle">Chào mừng bạn quay lại!</p>
+            </div>
+            <div class="p-6">
+                <div id="auth-message"></div>
+                <form id="auth-form" class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Tên đăng nhập</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas fa-user"></i></span>
+                            <input type="text" id="username" class="auth-input w-full pl-12 pr-4 py-3.5 border border-gray-300 rounded-xl text-base" placeholder="Nhập tên đăng nhập" required>
+                        </div>
+                    </div>
+                    <div id="email-group" style="display: none;">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="email" class="auth-input w-full pl-12 pr-4 py-3.5 border border-gray-300 rounded-xl text-base" placeholder="Nhập email của bạn">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="password" class="auth-input w-full pl-12 pr-4 py-3.5 border border-gray-300 rounded-xl text-base" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+                    <div id="confirm-password-group" style="display: none;">
+                        <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-2">Xác nhận mật khẩu</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="confirm-password" class="auth-input w-full pl-12 pr-4 py-3.5 border border-gray-300 rounded-xl text-base" placeholder="Nhập lại mật khẩu">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="remember-me" class="w-5 h-5 accent-orange-500">
+                            <span class="text-base text-gray-600">Ghi nhớ</span>
+                        </label>
+                        <a href="#" class="text-orange-600 hover:underline text-base font-medium no-underline">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" id="auth-submit-btn" class="auth-submit-btn w-full py-4 px-6 rounded-xl text-white font-bold text-lg mt-2">Đăng nhập</button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p id="auth-switch-link" class="text-gray-600 text-base">Chưa có tài khoản? <a href="#" id="switch-to-register" class="text-orange-600 font-bold hover:underline no-underline">Đăng ký ngay</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
+

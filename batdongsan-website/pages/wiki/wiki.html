@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Bất động sản - Kiến thức & Hướng dẫn</title>
+    <meta name="description" content="Tổng hợp kiến thức BĐS: pháp lý, quy hoạch, phong thủy, đầu tư">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/header.css">
+    <link rel="stylesheet" href="../../assets/css/wiki-modern.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="wiki-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="../../index.html"><h1>Batdongsan.vn</h1></a>
+                </div>
+<div class="header-actions">
+                    <a href="../../user/dashboard.html" class="btn btn-primary">Đăng nhập</a>
+                    <a href="../../user/post-property.html" class="btn btn-secondary">Đăng tin</a>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Trang chủ</a></li>
+                    <li><a href="../buy/buy-list.html">Nhà đất bán</a></li>
+                    <li><a href="../rent/rent-list.html">Cho thuê</a></li>
+                    <li><a href="../project/project-list.html">Dự án</a></li>
+                    <li><a href="../news/news-list.html">Tin tức</a></li>
+                    <li class="active"><a href="wiki.html">Wiki BĐS</a></li>
+                    <li><a href="../agent/agent-list.html">Môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="wiki-breadcrumb">
+        <div class="wiki-container">
+            <nav aria-label="breadcrumb">
+                <ol class="wiki-breadcrumb-list">
+                    <li><a href="../../index.html">Trang chủ</a></li>
+                    <li class="active">Wiki Bất động sản</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="wiki-hero">
+        <div class="wiki-container">
+            <div class="wiki-hero-content">
+                <h1 class="wiki-hero-title">Wiki Bất động sản</h1>
+                <p class="wiki-hero-description">Kho kiến thức toàn diện về BĐS: pháp lý, quy hoạch, phong thủy, đầu tư, thủ tục</p>
+                <form class="wiki-search-wrapper">
+                    <input type="text" class="wiki-search-input" placeholder="Tìm kiếm bài viết, thuật ngữ...">
+                    <button type="submit" class="wiki-search-btn"><i class="fas fa-search"></i><span>Tìm kiếm</span></button>
+                </form>
+            </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="wiki-categories-section">
+        <div class="wiki-container">
+            <h2 class="wiki-section-title">Chủ đề phổ biến</h2>
+            <div class="wiki-categories-grid" id="wiki-categories-grid"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="wiki-main-content">
+        <div class="wiki-container">
+            <div class="wiki-layout">
+                <div class="wiki-articles-column">
+                    <div class="wiki-articles-header">
+                        <h2 class="wiki-section-title">Bài viết mới nhất</h2>
+                        <span class="wiki-articles-count" id="articles-count">0 bài viết</span>
+                    </div>
+                    <div class="wiki-articles-grid" id="wiki-articles-grid"></div>
+                    <nav class="wiki-pagination">
+                        <button class="wiki-pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="wiki-pagination-btn active">1</button>
+                        <button class="wiki-pagination-btn">2</button>
+                        <button class="wiki-pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                    </nav>
+                </div>
+<aside class="wiki-sidebar">
+                    <div class="wiki-sidebar-panel">
+                        <h3 class="wiki-sidebar-title">Danh mục</h3>
+                        <ul class="wiki-sidebar-menu" id="wiki-sidebar-menu"></ul>
+                    </div>
+                    <div class="wiki-sidebar-panel">
+                        <h3 class="wiki-sidebar-title">Xem nhiều</h3>
+                        <div class="wiki-popular-list" id="wiki-popular-list"></div>
+                    </div>
+                    <div class="wiki-sidebar-panel">
+                        <h3 class="wiki-sidebar-title">Tags</h3>
+                        <div class="wiki-tag-cloud">
+                            <a href="#" class="wiki-tag">Sổ đỏ</a>
+                            <a href="#" class="wiki-tag">Thuế</a>
+                            <a href="#" class="wiki-tag">Pháp lý</a>
+                            <a href="#" class="wiki-tag">Mua nhà</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Về chúng tôi</h3>
+                    <p>Batdongsan.vn - Website hàng đầu về BĐS tại Việt Nam.</p>
+                </div>
+<div class="footer-section">
+                    <h3>Liên kết</h3>
+                    <ul>
+                        <li><a href="../../index.html">Trang chủ</a></li>
+                        <li><a href="../buy/buy-list.html">Nhà đất bán</a></li>
+                        <li><a href="../project/project-list.html">Dự án</a></li>
+                        <li><a href="wiki.html">Wiki BĐS</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Batdongsan.vn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/data.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categories = [
+                { id: 'phap-ly', name: 'Pháp lý BĐS', icon: 'fa-gavel', count: 45 },
+                { id: 'thuat-ngu', name: 'Thuật ngữ', icon: 'fa-book-open', count: 32 },
+                { id: 'thue', name: 'Thuế & Phí', icon: 'fa-calculator', count: 28 },
+                { id: 'phong-thuy', name: 'Phong thủy', icon: 'fa-wind', count: 22 },
+                { id: 'dau-tu', name: 'Đầu tư', icon: 'fa-chart-line', count: 38 },
+                { id: 'kinh-nghiem', name: 'Kinh nghiệm', icon: 'fa-lightbulb', count: 56 }
+            ];
+
+            const iconMap = { 'phap-ly': 'fa-gavel', 'thuat-ngu': 'fa-book', 'thue': 'fa-calculator', 'phong-thuy': 'fa-wind', 'dau-tu': 'fa-chart-line', 'kinh-nghiem': 'fa-lightbulb' };
+
+            // Render categories grid
+            const grid = document.getElementById('wiki-categories-grid');
+            if (grid) grid.innerHTML = categories.map(c => `<a href="wiki.html?chuyen-muc=${c.id}" class="wiki-category-card"><div class="wiki-category-icon"><i class="fas ${c.icon}"></i></div><h3 class="wiki-category-name">${c.name}</h3><p class="wiki-category-count">${c.count} bài viết</p></a>`).join('');
+
+            // Render sidebar menu
+            const menu = document.getElementById('wiki-sidebar-menu');
+            if (menu) menu.innerHTML = categories.map(c => `<li><a href="wiki.html?chuyen-muc=${c.id}"><i class="fas ${iconMap[c.id]}"></i> ${c.name}</a></li>`).join('');
+
+            // Render articles
+            const articles = BatdongsanData.wikiArticles || [];
+            document.getElementById('articles-count').textContent = articles.length + ' bài viết';
+
+            const articlesGrid = document.getElementById('wiki-articles-grid');
+            if (articlesGrid) articlesGrid.innerHTML = articles.map(a => `<article class="wiki-article-card"><a href="wiki-detail.html?id=${a.id}" class="wiki-article-card"><div class="wiki-article-image"><img src="${a.image}" alt="${a.title}"><span class="wiki-article-category">${a.categoryName}</span></div><div class="wiki-article-content"><h3 class="wiki-article-title">${a.title}</h3><p class="wiki-article-excerpt">${a.summary}</p><div class="wiki-article-meta"><span><i class="far fa-calendar"></i> ${a.date}</span><span><i class="far fa-eye"></i> ${a.views.toLocaleString()}</span></div></a></article>`).join('');
+
+            // Render popular
+            const popular = document.getElementById('wiki-popular-list');
+            if (popular) {
+                const sorted = [...articles].sort((a, b) => b.views - a.views).slice(0, 3);
+                popular.innerHTML = sorted.map(a => `<a href="wiki-detail.html?id=${a.id}" class="wiki-popular-item"><div class="wiki-popular-thumb"><img src="${a.image}" alt="${a.title}"></div><div class="wiki-popular-info"><h4 class="wiki-popular-title">${a.title}</h4><span class="wiki-popular-meta">${a.views.toLocaleString()} lượt xem</span></div></a>`).join('');
+            }
+        });
+    </script>
+</body>
+</html>

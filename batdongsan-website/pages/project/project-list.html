@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự án bất động sản - HOME Bất động sản</title>
+    <meta name="description" content="Danh sách dự án bất động sản: căn hộ, nhà phố, biệt thự, shophouse">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .header { background: white; border-bottom: 3px solid #f97316; }
+        .main-nav { background: #f97316; }
+        .nav-menu a:hover { background: #ea580c; }
+        .auth-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
+        .auth-modal-overlay.open { display: flex; }
+        .auth-modal { background: white; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .auth-form-input { width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; }
+        .auth-form-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
+        .auth-form-submit { width: 100%; background: #f97316; color: white; padding: 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .auth-form-submit:hover { background: #ea580c; }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); min-width: 200px; display: none; z-index: 100; }
+        .user-dropdown.show { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="header shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                <a href="../../index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-white text-lg"></i>
+                    </div>
+                    <div><span class="text-xl font-bold text-gray-900">HOME</span><span class="text-xs text-gray-500 block">Bất động sản</span></div>
+                </a>
+                <div class="flex items-center gap-3">
+                    <div id="login-btn-container" class="flex items-center gap-2">
+                        <button onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 text-orange-600 font-medium hover:bg-orange-50 rounded-lg transition"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+                        <a href="../../user/post-property.html" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-medium transition shadow-md hover:shadow-lg"><i class="fas fa-plus-circle mr-1"></i> Đăng tin</a>
+                    </div>
+                    <div id="user-info-container" class="hidden relative">
+                        <button onclick="toggleUserDropdown()" class="flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-full transition">
+                            <div id="user-avatar" class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">U</div>
+                            <span id="user-name" class="text-sm font-medium text-gray-700">User</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        <div id="user-dropdown" class="user-dropdown">
+                            <div class="py-2">
+                                <a href="../../user/dashboard.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-user-circle w-5"></i> Tài khoản</a>
+                                <a href="../../user/post-property.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-clipboard-list w-5"></i> Tin đăng của tôi</a>
+                                <hr class="my-2 border-gray-100">
+                                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt w-5"></i> Đăng xuất</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav -mx-4 px-4">
+                <ul class="flex text-white text-sm font-medium">
+                    <li><a href="../../index.html" class="block px-4 py-3 hover:bg-orange-700 transition">Trang chủ</a></li>
+                    <li><a href="../buy/buy-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Nhà đất bán</a></li>
+                    <li><a href="../rent/rent-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Cho thuê</a></li>
+                    <li><a href="project-list.html" class="block px-4 py-3 bg-orange-700 transition">Dự án</a></li>
+                    <li><a href="../news/news-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Tin tức</a></li>
+                    <li><a href="../wiki/wiki.html" class="block px-4 py-3 hover:bg-orange-700 transition">Wiki BĐS</a></li>
+                    <li><a href="../agent/agent-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <nav class="text-sm"><ol class="flex items-center gap-2 text-gray-500">
+                <li><a href="../../index.html" class="hover:text-orange-600">Trang chủ</a></li><li>/</li><li class="text-gray-900 font-medium">Dự án</li>
+            </ol></nav>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div><h1 class="text-2xl md:text-3xl font-bold text-gray-900">Dự án bất động sản</h1><p class="text-gray-500 mt-1">45 dự án</p></div>
+            <div class="flex items-center gap-3">
+                <select id="sort-select" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                    <option value="price-low">Giá thấp → cao</option>
+                    <option value="price-high">Giá cao → thấp</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <aside class="lg:w-72 flex-shrink-0">
+                <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm sticky top-24">
+                    <h2 class="font-semibold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-filter text-orange-500"></i> Bộ lọc</h2>
+                    <form id="filter-form" class="space-y-4">
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Loại dự án</label>
+                            <select name="loai" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                                <option value="">Tất cả</option>
+                                <option value="can-ho">Căn hộ</option>
+                                <option value="nha-pho">Nhà phố</option>
+                                <option value="biet-thu">Biệt thự</option>
+                                <option value="van-phong">Văn phòng</option>
+                                <option value="thuong-mai">Thương mại</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Tỉnh/TP</label>
+                            <select name="tinh" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                                <option value="">Tất cả</option>
+                                <option value="hanoi">Hà Nội</option>
+                                <option value="hcm">TP. Hồ Chí Minh</option>
+                                <option value="danang">Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Quận/Huyện</label>
+                            <select name="huyen" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"><option value="">Tất cả</option></select>
+                        </div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Giá (tỷ đồng)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" name="price-min" placeholder="Từ" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" name="price-max" placeholder="Đến" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                            </div>
+                        </div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Tiến độ</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="progress" value="ready" class="rounded text-orange-500"><span class="text-sm text-gray-600">Đã hoàn thiện</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="progress" value="building" class="rounded text-orange-500"><span class="text-sm text-gray-600">Đang xây dựng</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="progress" value="planning" class="rounded text-orange-500"><span class="text-sm text-gray-600">Đang lên kế hoạch</span></label>
+                            </div>
+                        </div>
+                        <div class="pt-2 flex gap-2">
+                            <button type="submit" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg font-medium transition shadow-md"><i class="fas fa-search mr-1"></i> Tìm kiếm</button>
+                            <button type="button" id="reset-filters" class="px-4 py-2.5 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition"><i class="fas fa-times"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <div class="flex-1">
+                <div class="grid grid-cols-1 lg:2 gap-6">
+                    <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                        <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop" alt="Vinhomes Grand Park" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3"><span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">MỚI</span></div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <div class="flex items-center justify-between text-white text-sm">
+                                    <span class="flex items-center gap-1"><i class="fas fa-clock"></i> Đang xây dựng</span>
+                                    <span class="bg-orange-500 px-2 py-0.5 rounded text-xs font-medium">75% hoàn thành</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2 hover:text-orange-600 transition">Vinhomes Grand Park</h3>
+                            <div class="flex items-center gap-1 text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-orange-400"></i><span>Quận 9, TP. Hồ Chí Minh</span></div>
+                            <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-building text-orange-500"></i> 50 tòa</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-home text-orange-500"></i> 15,000 căn</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-calendar text-orange-500"></i> 2024</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-sm text-gray-500">Chủ đầu tư:</span>
+                                <span class="text-sm font-medium text-gray-700">Vingroup</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Hồ bơi</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Công viên</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Trường học</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">TTTM</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                <div><span class="text-xs text-gray-500">Giá từ:</span><span class="text-xl font-bold text-orange-600 ml-1">2.5 tỷ</span></div>
+                                <a href="project-detail.html?id=1" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-md">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                        <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" alt="Sunshine City" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3"><span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">HOÀN THIỆN</span></div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <div class="flex items-center justify-between text-white text-sm">
+                                    <span class="flex items-center gap-1"><i class="fas fa-check-circle"></i> Đã hoàn thiện</span>
+                                    <span class="bg-green-500 px-2 py-0.5 rounded text-xs font-medium">100% hoàn thành</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2 hover:text-orange-600 transition">Sunshine City</h3>
+                            <div class="flex items-center gap-1 text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-orange-400"></i><span>Cầu Giấy, Hà Nội</span></div>
+                            <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-building text-orange-500"></i> 15 tòa</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-home text-orange-500"></i> 3,000 căn</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-calendar text-orange-500"></i> 2023</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-sm text-gray-500">Chủ đầu tư:</span>
+                                <span class="text-sm font-medium text-gray-700">Sunshine Group</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Smart home</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Hồ bơi</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Gym</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                <div><span class="text-xs text-gray-500">Giá từ:</span><span class="text-xl font-bold text-orange-600 ml-1">3.2 tỷ</span></div>
+                                <a href="project-detail.html?id=2" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-md">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                        <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1577493340887-b7bfff550145?w=600&h=400&fit=crop" alt="Gamuda Gardens" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3"><span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">ĐANG XÂY</span></div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <div class="flex items-center justify-between text-white text-sm">
+                                    <span class="flex items-center gap-1"><i class="fas fa-clock"></i> Đang xây dựng</span>
+                                    <span class="bg-blue-500 px-2 py-0.5 rounded text-xs font-medium">60% hoàn thành</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2 hover:text-orange-600 transition">Gamuda Gardens</h3>
+                            <div class="flex items-center gap-1 text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-orange-400"></i><span>Hoàng Mai, Hà Nội</span></div>
+                            <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-building text-orange-500"></i> 25 tòa</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-home text-orange-500"></i> 5,000 căn</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-calendar text-orange-500"></i> 2025</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-sm text-gray-500">Chủ đầu tư:</span>
+                                <span class="text-sm font-medium text-gray-700">Gamuda Land</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Công viên</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Hồ điều hòa</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Clubhouse</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                <div><span class="text-xs text-gray-500">Giá từ:</span><span class="text-xl font-bold text-orange-600 ml-1">1.8 tỷ</span></div>
+                                <a href="project-detail.html?id=3" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-md">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                        <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop" alt="Phú Mỹ Hưng" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3"><span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">HOÀN THIỆN</span></div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <div class="flex items-center justify-between text-white text-sm">
+                                    <span class="flex items-center gap-1"><i class="fas fa-check-circle"></i> Đã hoàn thiện</span>
+                                    <span class="bg-green-500 px-2 py-0.5 rounded text-xs font-medium">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2 hover:text-orange-600 transition">Phú Mỹ Hưng</h3>
+                            <div class="flex items-center gap-1 text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-orange-400"></i><span>Quận 7, TP. Hồ Chí Minh</span></div>
+                            <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-building text-orange-500"></i> 100+ tòa</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-home text-orange-500"></i> 20,000+ căn</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-calendar text-orange-500"></i> 1993-2025</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-sm text-gray-500">Chủ đầu tư:</span>
+                                <span class="text-sm font-medium text-gray-700">Phú Mỹ Hưng</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">TTTM</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Trường quốc tế</span>
+                                <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">Bệnh viện</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                <div><span class="text-xs text-gray-500">Giá từ:</span><span class="text-xl font-bold text-orange-600 ml-1">4.5 tỷ</span></div>
+                                <a href="project-detail.html?id=4" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-md">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <nav class="mt-10 flex justify-center">
+                    <div class="flex items-center gap-1">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:border-orange-500 hover:text-orange-600 transition"><i class="fas fa-chevron-left text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg bg-orange-500 text-white font-medium">1</a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:border-orange-500 hover:text-orange-600 transition">2</a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:border-orange-500 hover:text-orange-600 transition">3</a>
+                        <span class="w-10 h-10 flex items-center justify-center text-gray-400">...</span>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:border-orange-500 hover:text-orange-600 transition">5</a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:border-orange-500 hover:text-orange-600 transition"><i class="fas fa-chevron-right text-sm"></i></a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <div id="auth-modal-overlay" class="auth-modal-overlay">
+        <div class="auth-modal p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900">Đăng nhập tài khoản</h2>
+                <button onclick="closeAuthModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"><i class="fas fa-times text-gray-400"></i></button>
+            </div>
+            <div id="auth-message" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+            <form id="auth-form">
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700 mb-1.5">Tên đăng nhập</label><input type="text" id="username" class="auth-form-input" placeholder="Nhập tên đăng nhập"></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700 mb-1.5">Mật khẩu</label><input type="password" id="password" class="auth-form-input" placeholder="Nhập mật khẩu"></div>
+                <button type="submit" class="auth-form-submit"><i class="fas fa-sign-in-alt mr-2"></i> Đăng nhập</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div><div class="flex items-center gap-2 mb-4"><div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center"><i class="fas fa-building text-white text-lg"></i></div><span class="text-xl font-bold">HOME</span></div><p class="text-gray-400 text-sm">Website hàng đầu về BĐS tại Việt Nam.</p></div>
+                <div><h4 class="font-semibold mb-4">Liên kết nhanh</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="../../index.html" class="hover:text-orange-400 transition">Trang chủ</a></li><li><a href="../buy/buy-list.html" class="hover:text-orange-400 transition">Nhà đất bán</a></li><li><a href="../rent/rent-list.html" class="hover:text-orange-400 transition">Cho thuê</a></li></ul></div>
+                <div><h4 class="font-semibold mb-4">Danh mục</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="../wiki/wiki.html" class="hover:text-orange-400 transition">Wiki BĐS</a></li><li><a href="../agent/agent-list.html" class="hover:text-orange-400 transition">Môi giới</a></li></ul></div>
+                <div><h4 class="font-semibold mb-4">Liên hệ</h4><ul class="space-y-2 text-gray-400 text-sm"><li><i class="fas fa-phone mr-2"></i>1900 xxxx</li><li><i class="fas fa-envelope mr-2"></i>info@home.com</li></ul></div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">&copy; 2024 HOME - Bất động sản. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/data.js"></script>
+    <script>
+        const AUTH_CONFIG = { storageKey: 'bds_user', validUsername: 'user', validPassword: '123456' };
+        
+        // Project filter config
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let currentFilters = {
+            type: '',
+            province: '',
+            district: '',
+            priceMin: '',
+            priceMax: '',
+            progress: [],
+            sort: 'newest'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() { 
+            checkAuthStatus();
+            initFilters();
+            loadProjects();
+            setupEventListeners();
+        });
+
+        function initFilters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            currentFilters = {
+                type: urlParams.get('loai') || '',
+                province: urlParams.get('tinh') || '',
+                district: urlParams.get('huyen') || '',
+                priceMin: urlParams.get('price-min') || '',
+                priceMax: urlParams.get('price-max') || '',
+                progress: [],
+                sort: urlParams.get('sort') || 'newest'
+            };
+
+            const form = document.getElementById('filter-form');
+            if (form) {
+                if (currentFilters.type) form.querySelector('[name="loai"]').value = currentFilters.type;
+                if (currentFilters.province) form.querySelector('[name="tinh"]').value = currentFilters.province;
+                if (currentFilters.priceMin) form.querySelector('[name="price-min"]').value = currentFilters.priceMin;
+                if (currentFilters.priceMax) form.querySelector('[name="price-max"]').value = currentFilters.priceMax;
+            }
+
+            const sortSelect = document.getElementById('sort-select');
+            if (sortSelect) sortSelect.value = currentFilters.sort;
+        }
+
+        function loadProjects() {
+            let projects = BatdongsanData.projects || [];
+            projects = filterProjects(projects);
+            
+            const countEl = document.querySelector('.text-gray-500');
+            if (countEl) countEl.textContent = `${projects.length} dự án`;
+
+            renderProjects(projects);
+        }
+
+        function filterProjects(projects) {
+            let results = [...projects];
+
+            if (currentFilters.type) {
+                results = results.filter(p => {
+                    const typeMap = { 'can-ho': 'căn hộ', 'nha-pho': 'nhà phố', 'biet-thu': 'biệt thự', 'van-phong': 'văn phòng', 'thuong-mai': 'thương mại' };
+                    const typeName = typeMap[currentFilters.type] || '';
+                    return p.title.toLowerCase().includes(typeName) || (p.description && p.description.toLowerCase().includes(typeName));
+                });
+            }
+
+            if (currentFilters.province) {
+                results = results.filter(p => p.province === currentFilters.province);
+            }
+
+            if (currentFilters.district) {
+                results = results.filter(p => p.district === currentFilters.district);
+            }
+
+            if (currentFilters.priceMin) {
+                results = results.filter(p => p.priceValue >= parseFloat(currentFilters.priceMin));
+            }
+
+            if (currentFilters.priceMax) {
+                results = results.filter(p => p.priceValue <= parseFloat(currentFilters.priceMax));
+            }
+
+            if (currentFilters.progress && currentFilters.progress.length > 0) {
+                results = results.filter(p => {
+                    const progressMap = { 'ready': 'Hoàn thiện', 'building': 'Đang xây dựng', 'planning': 'lên kế hoạch' };
+                    return currentFilters.progress.some(prog => p.status && p.status.toLowerCase().includes(progressMap[prog].toLowerCase()));
+                });
+            }
+
+            if (currentFilters.sort) {
+                switch (currentFilters.sort) {
+                    case 'newest':
+                        results.sort((a, b) => (b.postedDateRaw || 0) - (a.postedDateRaw || 0));
+                        break;
+                    case 'oldest':
+                        results.sort((a, b) => (a.postedDateRaw || 0) - (b.postedDateRaw || 0));
+                        break;
+                    case 'price-low':
+                        results.sort((a, b) => (a.priceValue || 0) - (b.priceValue || 0));
+                        break;
+                    case 'price-high':
+                        results.sort((a, b) => (b.priceValue || 0) - (a.priceValue || 0));
+                        break;
+                }
+            }
+
+            return results;
+        }
+
+        function renderProjects(projects) {
+            const grid = document.querySelector('.grid');
+            if (!grid) return;
+
+            const totalPages = Math.ceil(projects.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageProjects = projects.slice(start, end);
+
+            if (pageProjects.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12"><div class="text-gray-400 text-lg mb-4"><i class="fas fa-building text-4xl mb-4"></i><p>Không tìm thấy dự án nào</p></div><p class="text-gray-500">Thử thay đổi bộ lọc để tìm kiếm</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = pageProjects.map(project => {
+                const progressClass = project.status === 'Hoàn thiện' ? 'bg-green-500' : (project.progress >= 75 ? 'bg-orange-500' : 'bg-blue-500');
+                const progressText = project.status === 'Hoàn thiện' ? 'Đã hoàn thiện' : 'Đang xây dựng';
+                
+                return `<article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                    <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                        <img src="${project.images[0]}" alt="${project.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3"><span class="${progressClass} text-white text-xs font-bold px-2 py-1 rounded-full">${project.progress}%</span></div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="flex items-center justify-between text-white text-sm">
+                                <span class="flex items-center gap-1"><i class="fas fa-clock"></i> ${progressText}</span>
+                                <span class="${progressClass} px-2 py-0.5 rounded text-xs font-medium">${project.progress}% hoàn thành</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 hover:text-orange-600 transition">${project.title}</h3>
+                        <div class="flex items-center gap-1 text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-orange-400"></i><span>${project.location}</span></div>
+                        <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+                            <span class="flex items-center gap-1"><i class="fas fa-building text-orange-500"></i> ${project.towers}</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-home text-orange-500"></i> ${project.units}</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-calendar text-orange-500"></i> ${new Date(project.postedDateRaw).getFullYear()}</span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-sm text-gray-500">Chủ đầu tư:</span>
+                            <span class="text-sm font-medium text-gray-700">${project.developer}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${(project.amenities || []).slice(0, 4).map(amenity => `<span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full">${amenity}</span>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <div><span class="text-xs text-gray-500">Giá từ:</span><span class="text-xl font-bold text-orange-600 ml-1">${project.price}</span></div>
+                            <a href="project-detail.html?id=${project.id}" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-md">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setupEventListeners() {
+            document.getElementById('filter-form')?.addEventListener('submit', function(e) { e.preventDefault(); applyFilters(); });
+            document.getElementById('reset-filters')?.addEventListener('click', function() { resetFilters(); });
+            document.getElementById('sort-select')?.addEventListener('change', function() { currentFilters.sort = this.value; currentPage = 1; loadProjects(); updateURL(); });
+        }
+
+        function applyFilters() {
+            const form = document.getElementById('filter-form');
+            if (!form) return;
+            const formData = new FormData(form);
+            currentFilters = {
+                type: formData.get('loai') || '',
+                province: formData.get('tinh') || '',
+                district: formData.get('huyen') || '',
+                priceMin: formData.get('price-min') || '',
+                priceMax: formData.get('price-max') || '',
+                progress: [],
+                sort: document.getElementById('sort-select')?.value || 'newest'
+            };
+
+            const progressCheckboxes = form.querySelectorAll('input[name="progress"]:checked');
+            progressCheckboxes.forEach(cb => { currentFilters.progress.push(cb.value); });
+
+            currentPage = 1;
+            loadProjects();
+            updateURL();
+        }
+
+        function resetFilters() {
+            currentFilters = { type: '', province: '', district: '', priceMin: '', priceMax: '', progress: [], sort: 'newest' };
+            document.getElementById('filter-form')?.reset();
+            document.getElementById('sort-select').value = 'newest';
+            currentPage = 1;
+            loadProjects();
+            updateURL();
+        }
+
+        function updateURL() {
+            const params = new URLSearchParams();
+            if (currentFilters.type) params.set('loai', currentFilters.type);
+            if (currentFilters.province) params.set('tinh', currentFilters.province);
+            if (currentFilters.priceMin) params.set('price-min', currentFilters.priceMin);
+            if (currentFilters.priceMax) params.set('price-max', currentFilters.priceMax);
+            if (currentFilters.sort && currentFilters.sort !== 'newest') params.set('sort', currentFilters.sort);
+            const newURL = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+            window.history.replaceState({}, '', newURL);
+        }
+
+        // Auth functions
+        function checkAuthStatus() { try { const userData = localStorage.getItem(AUTH_CONFIG.storageKey); if (userData) { const user = JSON.parse(userData); if (user.isLoggedIn) showUserUI(user); } } catch (e) {} }
+        function showUserUI(user) { document.getElementById('login-btn-container').classList.add('hidden'); const container = document.getElementById('user-info-container'); container.classList.remove('hidden'); container.style.display = 'flex'; document.getElementById('user-name').textContent = user.username || 'User'; document.getElementById('user-avatar').textContent = (user.username || 'U').charAt(0).toUpperCase(); }
+        function showLoginUI() { document.getElementById('login-btn-container').classList.remove('hidden'); document.getElementById('user-info-container').classList.add('hidden'); }
+        function openAuthModal() { document.getElementById('auth-modal-overlay').classList.add('open'); }
+        function closeAuthModal() { document.getElementById('auth-modal-overlay').classList.remove('open'); document.getElementById('auth-form')?.reset(); const msg = document.getElementById('auth-message'); if (msg) { msg.classList.add('hidden'); msg.className = 'hidden'; } }
+        document.getElementById('auth-form')?.addEventListener('submit', function(e) { e.preventDefault(); const username = document.getElementById('username').value.trim(); const password = document.getElementById('password').value; if (!username || !password) { showMessage('Vui lòng nhập tên đăng nhập và mật khẩu!', 'error'); return; } if (username === AUTH_CONFIG.validUsername && password === AUTH_CONFIG.validPassword) { const userData = { isLoggedIn: true, username: username, loginTime: Date.now() }; localStorage.setItem(AUTH_CONFIG.storageKey, JSON.stringify(userData)); showMessage('Đăng nhập thành công!', 'success'); setTimeout(() => { closeAuthModal(); showUserUI(userData); }, 1000); } else { showMessage('Tên đăng nhập hoặc mật khẩu không đúng!', 'error'); } });
+        function showMessage(text, type) { const msg = document.getElementById('auth-message'); if (msg) { msg.textContent = text; msg.className = 'mb-4 p-3 rounded-lg text-sm ' + (type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'); msg.classList.remove('hidden'); } }
+        function handleLogout() { if (confirm('Đăng xuất?')) { localStorage.removeItem(AUTH_CONFIG.storageKey); showLoginUI(); } }
+        function toggleUserDropdown() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        document.addEventListener('click', function(e) { const dropdown = document.getElementById('user-dropdown'); const btn = document.getElementById('user-info-container'); if (dropdown && btn && !btn.contains(e.target)) dropdown.classList.remove('show'); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAuthModal(); });
+        document.getElementById('auth-modal-overlay')?.addEventListener('click', function(e) { if (e.target === this) closeAuthModal(); });
+    </script>
+</body>
+</html>

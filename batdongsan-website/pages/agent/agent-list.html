@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh bạ môi giới BĐS - HOME Bất động sản</title>
+    <meta name="description" content="Tìm kiếm môi giới bất động sản uy tín">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' } },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .header { background: white; border-bottom: 3px solid #f97316; }
+        .main-nav { background: #f97316; }
+        .auth-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
+        .auth-modal-overlay.open { display: flex; }
+        .auth-modal { background: white; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); overflow: hidden; }
+        .auth-form-input { width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; transition: all 0.2s; }
+        .auth-form-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
+        .auth-form-submit { width: 100%; background: #f97316; color: white; padding: 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .auth-form-submit:hover { background: #ea580c; transform: translateY(-1px); }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); min-width: 200px; display: none; z-index: 100; }
+        .user-dropdown.show { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="header shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                <a href="../../index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-home text-white text-lg"></i>
+                    </div>
+                    <div><span class="text-xl font-bold text-gray-900">HOME</span><span class="text-xs text-gray-500 block">Bất động sản</span></div>
+                </a>
+                <div class="flex items-center gap-3">
+                    <div id="login-btn-container" class="flex items-center gap-2">
+                        <button onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 text-orange-600 font-medium hover:bg-orange-50 rounded-lg transition">
+                            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                        </button>
+                        <a href="../../user/post-property.html" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-medium transition shadow-md hover:shadow-lg">
+                            <i class="fas fa-plus-circle mr-1"></i> Đăng tin
+                        </a>
+                    </div>
+                    <div id="user-info-container" class="hidden relative">
+                        <button onclick="toggleUserDropdown()" class="flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-full transition">
+                            <div id="user-avatar" class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">U</div>
+                            <span id="user-name" class="text-sm font-medium text-gray-700">User</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        <div id="user-dropdown" class="user-dropdown">
+                            <div class="py-2">
+                                <a href="../../user/dashboard.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-user-circle w-5"></i> Tài khoản</a>
+                                <a href="../../user/post-property.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-clipboard-list w-5"></i> Tin đăng của tôi</a>
+                                <hr class="my-2 border-gray-100">
+                                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt w-5"></i> Đăng xuất</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav -mx-4 px-4">
+                <ul class="flex text-white text-sm font-medium">
+                    <li><a href="../../index.html" class="block px-4 py-3 hover:bg-orange-700 transition">Trang chủ</a></li>
+                    <li class="relative group">
+                        <a href="../buy/buy-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Nhà đất bán <i class="fas fa-chevron-down text-xs ml-1"></i></a>
+                        <ul class="absolute top-full left-0 bg-white text-gray-700 shadow-lg rounded-b-lg min-w-[200px] hidden group-hover:block">
+                            <li><a href="../buy/buy-list.html?loai=can-ho" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Căn hộ chung cư</a></li>
+                            <li><a href="../buy/buy-list.html?loai=nha-rieng" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Nhà riêng</a></li>
+                            <li><a href="../buy/buy-list.html?loai=dat" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Đất</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../rent/rent-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Cho thuê</a></li>
+                    <li><a href="../project/project-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Dự án</a></li>
+                    <li><a href="../news/news-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Tin tức</a></li>
+                    <li><a href="agent-list.html" class="block px-4 py-3 bg-orange-700 transition">Danh bạ Môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <nav class="text-sm"><ol class="flex items-center gap-2 text-gray-500">
+                <li><a href="../../index.html" class="hover:text-orange-600">Trang chủ</a></li><li>/</li><li class="text-gray-900 font-medium">Danh bạ môi giới</li>
+            </ol></nav>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+            <div><h1 class="text-2xl md:text-3xl font-bold text-gray-900">Danh bạ môi giới</h1><p class="text-gray-500 mt-1">Tìm kiếm môi giới bất động sản uy tín</p></div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1.5 rounded-full" id="agent-count">3 môi giới</span>
+                <select id="sort-select" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-orange-500 outline-none">
+                    <option value="newest">Mới nhất</option>
+                    <option value="rating">Đánh giá cao</option>
+                    <option value="experience">Kinh nghiệm</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <aside class="lg:w-72 flex-shrink-0">
+                <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm sticky top-24">
+                    <h2 class="font-semibold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-filter text-orange-500"></i> Bộ lọc</h2>
+                    <form id="filter-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Chức vụ</label>
+                            <select name="chuc-vu" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 outline-none">
+                                <option value="">Tất cả</option>
+                                <option value="Chuyên viên">Chuyên viên</option>
+                                <option value="Trưởng phòng">Trưởng phòng</option>
+                                <option value="Giám đốc">Giám đốc</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Công ty</label>
+                            <select name="cong-ty" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 outline-none">
+                                <option value="">Tất cả</option>
+                                <option value="Batdongsan.vn">Batdongsan.vn</option>
+                                <option value="Sàn Hưng">Sàn Hưng</option>
+                                <option value="Đất Xanh">Đất Xanh</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tỉnh/TP</label>
+                            <select name="tinh" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-orange-500 outline-none">
+                                <option value="">Tất cả</option>
+                                <option value="hanoi">Hà Nội</option>
+                                <option value="hcm">TP. Hồ Chí Minh</option>
+                            </select>
+                        </div>
+                        <div class="pt-2 flex gap-2">
+                            <button type="submit" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg font-medium transition shadow-md"><i class="fas fa-search mr-1"></i> Tìm</button>
+                            <button type="button" id="reset-filters" class="px-4 py-2.5 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition"><i class="fas fa-times"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+            <div class="flex-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="agents-grid"></div>
+                <nav class="mt-10 flex justify-center"><div class="flex items-center gap-1" id="pagination"></div></nav>
+            </div>
+        </div>
+    </main>
+
+    <div id="auth-modal-overlay" class="auth-modal-overlay">
+        <div class="auth-modal">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-xl font-bold text-gray-900">Đăng nhập tài khoản</h2>
+                <button onclick="closeAuthModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition"><i class="fas fa-times text-gray-400"></i></button>
+            </div>
+            <div class="p-6">
+                <div id="auth-message" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+                <form id="auth-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Tên đăng nhập</label>
+                        <input type="text" id="username" class="auth-form-input" placeholder="Nhập tên đăng nhập">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Mật khẩu</label>
+                        <input type="password" id="password" class="auth-form-input" placeholder="Nhập mật khẩu">
+                    </div>
+                    <button type="submit" class="auth-form-submit"><i class="fas fa-sign-in-alt mr-2"></i> Đăng nhập</button>
+                    <p class="text-center text-sm text-gray-500 mt-4">Chưa có tài khoản? <a href="../../user/dashboard.html" class="text-orange-600 hover:text-orange-700 font-medium">Đăng ký ngay</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div><div class="flex items-center gap-2 mb-4"><div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center"><i class="fas fa-home text-white text-lg"></i></div><span class="text-xl font-bold">HOME</span></div><p class="text-gray-400 text-sm">Website hàng đầu về BĐS tại Việt Nam.</p></div>
+                <div><h4 class="font-semibold mb-4">Liên kết nhanh</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="../../index.html" class="hover:text-orange-400 transition">Trang chủ</a></li><li><a href="../buy/buy-list.html" class="hover:text-orange-400 transition">Nhà đất bán</a></li></ul></div>
+                <div><h4 class="font-semibold mb-4">Liên hệ</h4><ul class="space-y-2 text-gray-400 text-sm"><li><i class="fas fa-phone mr-2"></i>1900 xxxx</li></ul></div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">&copy; 2024 HOME - Bất động sản. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/data.js"></script>
+    <script>
+        const AUTH_CONFIG = { storageKey: 'bds_user', validUsername: 'user', validPassword: '123456' };
+        
+        let currentPage = 1;
+        const itemsPerPage = 9;
+        let currentFilters = { position: '', company: '', province: '', sort: 'newest' };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            renderAgents();
+            setupEvents();
+        });
+
+        function checkAuthStatus() {
+            try {
+                const data = localStorage.getItem(AUTH_CONFIG.storageKey);
+                if (data) {
+                    const user = JSON.parse(data);
+                    if (user.isLoggedIn) showUserUI(user);
+                }
+            } catch(e) {}
+        }
+
+        function showUserUI(user) {
+            document.getElementById('login-btn-container').classList.add('hidden');
+            const container = document.getElementById('user-info-container');
+            container.classList.remove('hidden');
+            container.style.display = 'flex';
+            document.getElementById('user-name').textContent = user.username || 'User';
+            document.getElementById('user-avatar').textContent = (user.username || 'U').charAt(0).toUpperCase();
+        }
+
+        function renderAgents() {
+            let agents = BatdongsanData.agents || [];
+            agents = filterAgents(agents);
+            
+            document.getElementById('agent-count').textContent = agents.length + ' môi giới';
+            
+            const grid = document.getElementById('agents-grid');
+            if (!grid) return;
+            
+            if (agents.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">Không tìm thấy môi giới nào</div>';
+                return;
+            }
+
+            const totalPages = Math.ceil(agents.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const pageAgents = agents.slice(start, start + itemsPerPage);
+
+            grid.innerHTML = pageAgents.map(agent => `
+                <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 group">
+                    <div class="relative h-48 bg-gray-100">
+                        <img src="${agent.avatar || '../../assets/images/icons/icons1/1.jpg'}" alt="${agent.name}" class="w-full h-full object-cover">
+                        ${agent.rating >= 4.9 ? '<div class="absolute top-3 left-3"><span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">TOP</span></div>' : ''}
+                        <div class="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded-full flex items-center gap-1 text-sm font-semibold text-orange-600">
+                            <i class="fas fa-star text-yellow-400"></i> ${agent.rating || '5.0'}
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-lg mb-1 group-hover:text-orange-600 transition">${agent.name}</h3>
+                        <p class="text-orange-600 font-medium text-sm mb-1">${agent.position || 'Chuyên viên'}</p>
+                        <p class="text-gray-500 text-sm mb-3">${agent.company || 'Home'}</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                            <span class="flex items-center gap-1"><i class="fas fa-handshake text-green-500"></i> ${agent.reviews || 0} giao dịch</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-clock text-gray-400"></i> ${agent.experience || '1'} năm</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt text-orange-400"></i>
+                            <span>${agent.area || 'TP. Hồ Chí Minh'}</span>
+                        </div>
+                        <button onclick="handleContactAgent('${agent.name}')" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg font-medium transition shadow-md">
+                            <i class="fas fa-phone mr-1"></i> Liên hệ
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            renderPagination(agents.length, totalPages);
+        }
+
+        function filterAgents(agents) {
+            let results = [...agents];
+
+            if (currentFilters.position) {
+                results = results.filter(a => a.position && a.position.includes(currentFilters.position));
+            }
+            if (currentFilters.company) {
+                results = results.filter(a => a.company && a.company.includes(currentFilters.company));
+            }
+            if (currentFilters.province) {
+                results = results.filter(a => a.province === currentFilters.province);
+            }
+
+            if (currentFilters.sort) {
+                switch (currentFilters.sort) {
+                    case 'rating':
+                        results.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                        break;
+                    case 'experience':
+                        results.sort((a, b) => (parseInt(b.experience) || 0) - (parseInt(a.experience) || 0));
+                        break;
+                    default:
+                        results.sort((a, b) => b.id - a.id);
+                }
+            }
+            return results;
+        }
+
+        function renderPagination(totalItems, totalPages) {
+            const pagination = document.getElementById('pagination');
+            if (!pagination) return;
+            if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+
+            let html = '';
+            html += `<a href="#" onclick="changePage(${currentPage - 1}); return false;" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:border-orange-500 hover:text-orange-600 transition ${currentPage === 1 ? 'pointer-events-none opacity-50' : ''}"><i class="fas fa-chevron-left text-sm"></i></a>`;
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<a href="#" onclick="changePage(${i}); return false;" class="w-10 h-10 flex items-center justify-center rounded-lg ${i === currentPage ? 'bg-orange-500 text-white font-medium' : 'border border-gray-200 text-gray-600 hover:border-orange-500 hover:text-orange-600'} transition">${i}</a>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span class="w-10 h-10 flex items-center justify-center text-gray-400">...</span>`;
+                }
+            }
+            html += `<a href="#" onclick="changePage(${currentPage + 1}); return false;" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:border-orange-500 hover:text-orange-600 transition ${currentPage === totalPages ? 'pointer-events-none opacity-50' : ''}"><i class="fas fa-chevron-right text-sm"></i></a>`;
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) { currentPage = page; renderAgents(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function setupEvents() {
+            document.getElementById('filter-form')?.addEventListener('submit', function(e) { e.preventDefault(); applyFilters(); });
+            document.getElementById('reset-filters')?.addEventListener('click', function() { document.getElementById('filter-form').reset(); applyFilters(); });
+            document.getElementById('sort-select')?.addEventListener('change', function() { currentFilters.sort = this.value; currentPage = 1; renderAgents(); });
+            document.getElementById('auth-form')?.addEventListener('submit', handleLogin);
+            document.addEventListener('keydown', function(e) { if(e.key === 'Escape') closeAuthModal(); });
+            document.getElementById('auth-modal-overlay')?.addEventListener('click', function(e) { if(e.target === this) closeAuthModal(); });
+        }
+
+        function applyFilters() {
+            const form = document.getElementById('filter-form');
+            if (!form) return;
+            const formData = new FormData(form);
+            currentFilters = {
+                position: formData.get('chuc-vu') || '',
+                company: formData.get('cong-ty') || '',
+                province: formData.get('tinh') || '',
+                sort: document.getElementById('sort-select')?.value || 'newest'
+            };
+            currentPage = 1;
+            renderAgents();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            if (!user || !pass) { showMessage('Vui lòng nhập đầy đủ thông tin!', 'error'); return; }
+            if (user === AUTH_CONFIG.validUsername && pass === AUTH_CONFIG.validPassword) {
+                const userData = { isLoggedIn: true, username: user, loginTime: Date.now() };
+                localStorage.setItem(AUTH_CONFIG.storageKey, JSON.stringify(userData));
+                showMessage('Đăng nhập thành công!', 'success');
+                setTimeout(() => { closeAuthModal(); showUserUI(userData); }, 1000);
+            } else {
+                showMessage('Tên đăng nhập hoặc mật khẩu không đúng!', 'error');
+            }
+        }
+
+        function showMessage(text, type) {
+            const msg = document.getElementById('auth-message');
+            if (msg) {
+                msg.textContent = text;
+                msg.className = 'mb-4 p-3 rounded-lg text-sm ' + (type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200');
+                msg.classList.remove('hidden');
+            }
+        }
+
+        function openAuthModal() { document.getElementById('auth-modal-overlay').classList.add('open'); }
+        function closeAuthModal() { document.getElementById('auth-modal-overlay').classList.remove('open'); document.getElementById('auth-form')?.reset(); document.getElementById('auth-message')?.classList.add('hidden'); }
+        
+        function handleLogout() {
+            if (confirm('Đăng xuất?')) {
+                localStorage.removeItem(AUTH_CONFIG.storageKey);
+                document.getElementById('login-btn-container').classList.remove('hidden');
+                document.getElementById('user-info-container').classList.add('hidden');
+            }
+        }
+
+        function toggleUserDropdown() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        document.addEventListener('click', function(e) {
+            const dd = document.getElementById('user-dropdown');
+            const btn = document.getElementById('user-info-container');
+            if (dd && btn && !btn.contains(e.target)) dd.classList.remove('show');
+        });
+
+        function handleContactAgent(name) {
+            try {
+                const data = localStorage.getItem(AUTH_CONFIG.storageKey);
+                if (data && JSON.parse(data).isLoggedIn) { alert('Đang kết nối với ' + name + '...\n\nSố: 09xx xxx xxx'); return; }
+            } catch(e) {}
+            alert('Vui lòng đăng nhập để liên hệ!');
+            openAuthModal();
+        }
+    </script>
+</body>
+</html>

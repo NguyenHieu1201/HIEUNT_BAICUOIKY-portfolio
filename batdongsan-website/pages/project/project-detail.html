@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết dự án - HOME Bất động sản</title>
+    <meta name="description" content="Chi tiết dự án bất động sản: Vinhomes Grand Park">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' }
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .header { background: white; border-bottom: 3px solid #f97316; }
+        .main-nav { background: #f97316; }
+        .nav-menu a:hover { background: #ea580c; }
+        .auth-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
+        .auth-modal-overlay.open { display: flex; }
+        .auth-modal { background: white; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .auth-form-input { width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; }
+        .auth-form-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
+        .auth-form-submit { width: 100%; background: #f97316; color: white; padding: 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .auth-form-submit:hover { background: #ea580c; }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); min-width: 200px; display: none; z-index: 100; }
+        .user-dropdown.show { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="header shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                <a href="../../index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-white text-lg"></i>
+                    </div>
+                    <div><span class="text-xl font-bold text-gray-900">HOME</span><span class="text-xs text-gray-500 block">Bất động sản</span></div>
+                </a>
+                <div class="flex items-center gap-3">
+                    <div id="login-btn-container" class="flex items-center gap-2">
+                        <button onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 text-orange-600 font-medium hover:bg-orange-50 rounded-lg transition"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+                        <a href="../../user/post-property.html" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-medium transition shadow-md hover:shadow-lg"><i class="fas fa-plus-circle mr-1"></i> Đăng tin</a>
+                    </div>
+                    <div id="user-info-container" class="hidden relative">
+                        <button onclick="toggleUserDropdown()" class="flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-full transition">
+                            <div id="user-avatar" class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">U</div>
+                            <span id="user-name" class="text-sm font-medium text-gray-700">User</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        <div id="user-dropdown" class="user-dropdown">
+                            <div class="py-2">
+                                <a href="../../user/dashboard.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-user-circle w-5"></i> Tài khoản</a>
+                                <a href="../../user/post-property.html" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-orange-600"><i class="fas fa-clipboard-list w-5"></i> Tin đăng của tôi</a>
+                                <hr class="my-2 border-gray-100">
+                                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt w-5"></i> Đăng xuất</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav -mx-4 px-4">
+                <ul class="flex text-white text-sm font-medium">
+                    <li><a href="../../index.html" class="block px-4 py-3 hover:bg-orange-700 transition">Trang chủ</a></li>
+                    <li><a href="../buy/buy-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Nhà đất bán</a></li>
+                    <li><a href="../rent/rent-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Cho thuê</a></li>
+                    <li><a href="project-list.html" class="block px-4 py-3 bg-orange-700 transition">Dự án</a></li>
+                    <li><a href="../news/news-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Tin tức</a></li>
+                    <li><a href="../wiki/wiki.html" class="block px-4 py-3 hover:bg-orange-700 transition">Wiki BĐS</a></li>
+                    <li><a href="../agent/agent-list.html" class="block px-4 py-3 hover:bg-orange-700 transition">Môi giới</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <nav class="text-sm"><ol class="flex items-center gap-2 text-gray-500">
+                <li><a href="../../index.html" class="hover:text-orange-600">Trang chủ</a></li>
+                <li>/</li>
+                <li><a href="project-list.html" class="hover:text-orange-600">Dự án</a></li>
+                <li>/</li>
+                <li class="text-gray-900 font-medium">Vinhomes Grand Park</li>
+            </ol></nav>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mb-6">
+                    <div class="relative aspect-video bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&h=500&fit=crop" alt="Vinhomes Grand Park" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4"><span class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">ĐANG XÂY DỰNG</span></div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">1/12 ảnh</span>
+                                <button class="text-white/80 hover:text-white"><i class="fas fa-expand"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h1 class="text-2xl font-bold text-gray-900 mb-3">Vinhomes Grand Park - Khu đô thị hiện đại bậc nhất Quận 9</h1>
+                        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-orange-500"></i> Quận 9, TP. Hồ Chí Minh</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-eye text-orange-500"></i> 2,345 lượt xem</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-clock text-orange-500"></i> 1 giờ trước</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-orange-50 text-orange-700 text-xs px-3 py-1 rounded-full">Căn hộ</span>
+                            <span class="bg-orange-50 text-orange-700 text-xs px-3 py-1 rounded-full">Sổ hồng</span>
+                            <span class="bg-orange-50 text-orange-700 text-xs px-3 py-1 rounded-full">Vingroup</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mb-6">
+                    <div class="p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-info-circle text-orange-500"></i> Thông tin dự án</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Tổng diện tích</p>
+                                <p class="font-semibold text-gray-900">271 ha</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Số tòa</p>
+                                <p class="font-semibold text-gray-900">50 tòa</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Số căn hộ</p>
+                                <p class="font-semibold text-gray-900">15,000 căn</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Chiều cao</p>
+                                <p class="font-semibold text-gray-900">25-35 tầng</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Khởi công</p>
+                                <p class="font-semibold text-gray-900">01/2023</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-xs text-gray-500 mb-1">Bàn giao</p>
+                                <p class="font-semibold text-gray-900">06/2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mb-6">
+                    <div class="p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-bars-progress text-orange-500"></i> Tiến độ dự án</h2>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-700">Tiến độ hoàn thành</span>
+                                <span class="text-sm font-bold text-orange-600">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-orange-500 to-orange-600 h-3 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-green-50 rounded-lg p-3">
+                                <i class="fas fa-check-circle text-green-500 mb-1"></i>
+                                <p class="text-xs text-gray-600">Khởi công</p>
+                                <p class="text-xs font-medium">01/2023</p>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-3">
+                                <i class="fas fa-check-circle text-green-500 mb-1"></i>
+                                <p class="text-xs text-gray-600">Xong móng</p>
+                                <p class="text-xs font-medium">06/2023</p>
+                            </div>
+                            <div class="bg-orange-50 rounded-lg p-3">
+                                <i class="fas fa-spinner text-orange-500 mb-1"></i>
+                                <p class="text-xs text-gray-600">Xây thô</p>
+                                <p class="text-xs font-medium">12/2023</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <i class="fas fa-clock text-gray-400 mb-1"></i>
+                                <p class="text-xs text-gray-600">Bàn giao</p>
+                                <p class="text-xs font-medium">06/2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mb-6">
+                    <div class="p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-list-check text-orange-500"></i> Tiện ích</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-swimmer text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Hồ bơi</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-dumbbell text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Gym</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-school text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Trường học</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-hospital text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Bệnh viện</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-shopping-cart text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Siêu thị</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-park text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Công viên</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-utensils text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Nhà hàng</span>
+                            </div>
+                            <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-futbol text-orange-500 w-5"></i>
+                                <span class="text-sm text-gray-700">Sân thể thao</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+                    <div class="p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><i class="fas fa-file-text text-orange-500"></i> Mô tả dự án</h2>
+                        <div class="prose max-w-none text-gray-600">
+                            <p class="mb-4">Vinhomes Grand Park là khu đô thị hiện đại bậc nhất Quận 9, TP. Hồ Chí Minh, được phát triển bởi tập đoàn Vingroup - một trong những tập đoàn bất động sản hàng đầu Việt Nam.</p>
+                            <p class="mb-4">Dự án có quy mô 271 ha, bao gồm 50 tòa căn hộ với 15.000 căn hộ các loại từ 1 phòng ngủ đến 3 phòng ngủ. Với vị trí đắc địa tại đường Nguyễn Xiển, Long Bình, Quận 9, dự án kết nối giao thông thuận tiện với trung tâm thành phố và các quận lân cận.</p>
+                            <h3 class="font-semibold text-gray-900 mt-6 mb-3">Đặc điểm nổi bật:</h3>
+                            <ul class="list-disc pl-5 space-y-2 mb-4">
+                                <li>Thiết kế hiện đại, không gian sống xanh mát</li>
+                                <li>Tiện ích đẳng cấp 5 sao đầy đủ mọi nhu cầu</li>
+                                <li>Pháp lý rõ ràng, sổ hồng riêng, sở hữu lâu dài</li>
+                                <li>Hỗ trợ vay ngân hàng đến 70% giá trị</li>
+                            </ul>
+                            <h3 class="font-semibold text-gray-900 mt-6 mb-3">Tiện ích nội khu:</h3>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Hồ bơi tràn bờ 3 tầng</li>
+                                <li>Phòng gym & spa cao cấp</li>
+                                <li>Công viên cây xanh rộng 15ha</li>
+                                <li>Trường học quốc tế Vinschool</li>
+                                <li>Trung tâm thương mại Vincom</li>
+                                <li>Bệnh viện Vinmec</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm sticky top-24">
+                    <div class="p-5 border-b border-gray-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-building text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Chủ đầu tư</p>
+                                <p class="font-bold text-gray-900">Vingroup</p>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-bold text-orange-600 mb-1">2.5 tỷ</div>
+                        <p class="text-xs text-gray-500">(~ 35 triệu/m²)</p>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition shadow-md"><i class="fas fa-phone mr-2"></i> Gọi tư vấn: 1900 1234</button>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition"><i class="fab fa-rocketchat mr-2"></i> Chat Zalo</button>
+                        <div class="flex gap-2">
+                            <button class="flex-1 border border-gray-300 rounded-lg py-2 text-gray-600 hover:bg-gray-50 transition"><i class="far fa-heart"></i> Lưu</button>
+                            <button class="flex-1 border border-gray-300 rounded-lg py-2 text-gray-600 hover:bg-gray-50 transition"><i class="fas fa-share-alt"></i> Chia sẻ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mt-6">
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 mb-4">Loại căn hộ</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-orange-50 transition cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-900">1 PN</p>
+                                    <p class="text-xs text-gray-500">45-55 m²</p>
+                                </div>
+                                <span class="font-bold text-orange-600">2.0 tỷ</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-orange-50 transition cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-900">2 PN</p>
+                                    <p class="text-xs text-gray-500">65-75 m²</p>
+                                </div>
+                                <span class="font-bold text-orange-600">2.8 tỷ</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-orange-50 transition cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-900">3 PN</p>
+                                    <p class="text-xs text-gray-500">85-100 m²</p>
+                                </div>
+                                <span class="font-bold text-orange-600">3.8 tỷ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mt-6">
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 mb-4">Dự án cùng khu vực</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=80&h=60&fit=crop" alt="Sunshine" class="w-20 h-15 object-cover rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900 text-sm">Sunshine City</p>
+                                    <p class="text-xs text-gray-500">Cầu Giấy, Hà Nội</p>
+                                    <p class="text-xs font-bold text-orange-600">3.2 tỷ</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition">
+                                <img src="https://images.unsplash.com/photo-1577493340887-b7bfff550145?w=80&h=60&fit=crop" alt="Gamuda" class="w-20 h-15 object-cover rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900 text-sm">Gamuda Gardens</p>
+                                    <p class="text-xs text-gray-500">Hoàng Mai, Hà Nội</p>
+                                    <p class="text-xs font-bold text-orange-600">1.8 tỷ</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="auth-modal-overlay" class="auth-modal-overlay">
+        <div class="auth-modal p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900">Đăng nhập tài khoản</h2>
+                <button onclick="closeAuthModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"><i class="fas fa-times text-gray-400"></i></button>
+            </div>
+            <div id="auth-message" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+            <form id="auth-form">
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700 mb-1.5">Tên đăng nhập</label><input type="text" id="username" class="auth-form-input" placeholder="Nhập tên đăng nhập"></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700 mb-1.5">Mật khẩu</label><input type="password" id="password" class="auth-form-input" placeholder="Nhập mật khẩu"></div>
+                <button type="submit" class="auth-form-submit"><i class="fas fa-sign-in-alt mr-2"></i> Đăng nhập</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div><div class="flex items-center gap-2 mb-4"><div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center"><i class="fas fa-building text-white text-lg"></i></div><span class="text-xl font-bold">HOME</span></div><p class="text-gray-400 text-sm">Website hàng đầu về BĐS tại Việt Nam.</p></div>
+                <div><h4 class="font-semibold mb-4">Liên kết nhanh</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="../../index.html" class="hover:text-orange-400 transition">Trang chủ</a></li><li><a href="../buy/buy-list.html" class="hover:text-orange-400 transition">Nhà đất bán</a></li></ul></div>
+                <div><h4 class="font-semibold mb-4">Danh mục</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="../wiki/wiki.html" class="hover:text-orange-400 transition">Wiki BĐS</a></li></ul></div>
+                <div><h4 class="font-semibold mb-4">Liên hệ</h4><ul class="space-y-2 text-gray-400 text-sm"><li><i class="fas fa-phone mr-2"></i>1900 6868</li></ul></div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">&copy; 2026 HOME - Bất động sản. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const AUTH_CONFIG = { storageKey: 'bds_user', validUsername: 'user', validPassword: '123456' };
+        document.addEventListener('DOMContentLoaded', function() { checkAuthStatus(); });
+        function checkAuthStatus() { try { const userData = localStorage.getItem(AUTH_CONFIG.storageKey); if (userData) { const user = JSON.parse(userData); if (user.isLoggedIn) showUserUI(user); } } catch (e) {} }
+        function showUserUI(user) { document.getElementById('login-btn-container').classList.add('hidden'); const container = document.getElementById('user-info-container'); container.classList.remove('hidden'); container.style.display = 'flex'; document.getElementById('user-name').textContent = user.username || 'User'; document.getElementById('user-avatar').textContent = (user.username || 'U').charAt(0).toUpperCase(); }
+        function showLoginUI() { document.getElementById('login-btn-container').classList.remove('hidden'); document.getElementById('user-info-container').classList.add('hidden'); }
+        function openAuthModal() { document.getElementById('auth-modal-overlay').classList.add('open'); }
+        function closeAuthModal() { document.getElementById('auth-modal-overlay').classList.remove('open'); document.getElementById('auth-form')?.reset(); const msg = document.getElementById('auth-message'); if (msg) { msg.classList.add('hidden'); msg.className = 'hidden'; } }
+        document.getElementById('auth-form')?.addEventListener('submit', function(e) { e.preventDefault(); const username = document.getElementById('username').value.trim(); const password = document.getElementById('password').value; if (!username || !password) { showMessage('Vui lòng nhập tên đăng nhập và mật khẩu!', 'error'); return; } if (username === AUTH_CONFIG.validUsername && password === AUTH_CONFIG.validPassword) { const userData = { isLoggedIn: true, username: username, loginTime: Date.now() }; localStorage.setItem(AUTH_CONFIG.storageKey, JSON.stringify(userData)); showMessage('Đăng nhập thành công!', 'success'); setTimeout(() => { closeAuthModal(); showUserUI(userData); }, 1000); } else { showMessage('Tên đăng nhập hoặc mật khẩu không đúng!', 'error'); } });
+        function showMessage(text, type) { const msg = document.getElementById('auth-message'); if (msg) { msg.textContent = text; msg.className = 'mb-4 p-3 rounded-lg text-sm ' + (type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'); msg.classList.remove('hidden'); } }
+        function handleLogout() { if (confirm('Đăng xuất?')) { localStorage.removeItem(AUTH_CONFIG.storageKey); showLoginUI(); } }
+        function toggleUserDropdown() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        document.addEventListener('click', function(e) { const dropdown = document.getElementById('user-dropdown'); const btn = document.getElementById('user-info-container'); if (dropdown && btn && !btn.contains(e.target)) dropdown.classList.remove('show'); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAuthModal(); });
+        document.getElementById('auth-modal-overlay')?.addEventListener('click', function(e) { if (e.target === this) closeAuthModal(); });
+    </script>
+</body>
+</html>

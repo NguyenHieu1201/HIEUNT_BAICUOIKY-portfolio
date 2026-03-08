@@ -1,0 +1,339 @@
+/* Modern Categories Design - Tailwind CSS Classes */
+/* Import this file after your main CSS files */
+
+/* Quick Categories Section Styles */
+.quick-categories {
+    background-color: #ffffff;
+    padding: 60px 0;
+    position: relative;
+}
+
+.quick-categories::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.05), rgba(255, 255, 255, 0));
+    z-index: 0;
+}
+
+.quick-categories .container {
+    position: relative;
+    z-index: 1;
+}
+
+.quick-categories h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    position: relative;
+}
+
+.quick-categories h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #f97316, #f59e0b);
+    border-radius: 2px;
+}
+
+/* Category Grid Styles */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Category Card Styles */
+.category-card {
+    background: linear-gradient(180deg, #ffffff, #fafafa);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #111827;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+/* Card hover effects */
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.15);
+    border-color: #f97316;
+    background: linear-gradient(180deg, #fff7ed, #ffffff);
+}
+
+/* Card active state */
+.category-card:active {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.2);
+}
+
+/* Card focus state for accessibility */
+.category-card:focus {
+    outline: 3px solid rgba(249, 115, 22, 0.3);
+    outline-offset: 2px;
+}
+
+/* Icon Styles */
+.category-card i {
+    font-size: 48px;
+    color: #f97316;
+    margin-bottom: 16px;
+    display: block;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(249, 115, 22, 0.2));
+}
+
+.category-card:hover i {
+    transform: scale(1.1) translateY(-2px);
+    color: #f59e0b;
+    filter: drop-shadow(0 4px 8px rgba(249, 115, 22, 0.3));
+}
+
+/* Text Styles */
+.category-card span {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.category-card:hover span {
+    color: #f97316;
+}
+
+/* Micro-interactions */
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f97316, #f59e0b);
+    transition: width 0.3s ease, left 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.category-card:hover::before {
+    width: 60%;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-categories {
+        padding: 40px 0;
+    }
+    
+    .quick-categories h2 {
+        font-size: 28px;
+        margin-bottom: 32px;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .category-card {
+        padding: 24px 20px;
+    }
+    
+    .category-card i {
+        font-size: 40px;
+        margin-bottom: 12px;
+    }
+    
+    .category-card span {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .quick-categories h2 {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+    
+    .category-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+    
+    .category-card i {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+    
+    .category-card span {
+        font-size: 16px;
+    }
+}
+
+/* Tablet specific */
+@media (min-width: 561px) and (max-width: 768px) {
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Large desktop */
+@media (min-width: 1400px) {
+    .category-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 28px;
+    }
+    
+    .category-card {
+        padding: 36px 28px;
+    }
+    
+    .category-card i {
+        font-size: 52px;
+        margin-bottom: 20px;
+    }
+    
+    .category-card span {
+        font-size: 19px;
+    }
+}
+
+/* Animation for initial load */
+.category-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading state */
+.category-grid.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Accessibility improvements */
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .category-card {
+        border: 2px solid #000;
+    }
+    
+    .category-card:hover {
+        border-color: #f97316;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .category-card,
+    .category-card i,
+    .category-card span,
+    .category-card::before {
+        transition: none !important;
+    }
+    
+    .category-card:hover {
+        transform: none !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .quick-categories {
+        background: white !important;
+        padding: 20px 0;
+    }
+    
+    .category-card {
+        background: white !important;
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+    
+    .category-card:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Dark mode support - Disabled for white background theme */
+/* @media (prefers-color-scheme: dark) {
+    .quick-categories {
+        background-color: #111827;
+    }
+    
+    .quick-categories h2 {
+        color: #ffffff;
+    }
+    
+    .category-card {
+        background: linear-gradient(180deg, #1f2937, #111827);
+        border-color: #374151;
+        color: #ffffff;
+    }
+    
+    .category-card:hover {
+        background: linear-gradient(180deg, #374151, #1f2937);
+        border-color: #f97316;
+    }
+    
+    .category-card span {
+        color: #ffffff;
+    }
+    
+    .category-card:hover span {
+        color: #f97316;
+    }
+} */

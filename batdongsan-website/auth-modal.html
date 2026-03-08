@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - HOME Bất động sản</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Auth Modal Overlay */
+        #auth-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #auth-modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Auth Modal */
+        .auth-modal {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 28rem;
+            margin: 1rem;
+            overflow: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .auth-modal.open {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Input Focus */
+        .auth-input:focus {
+            outline: none;
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+        }
+        .auth-input.error {
+            border-color: #ef4444;
+        }
+
+        /* Submit Button */
+        .auth-submit-btn {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            transition: all 0.2s ease;
+        }
+        .auth-submit-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+        .auth-submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Message */
+        #auth-message {
+            display: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        #auth-message.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        #auth-message.success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* User Dropdown */
+        #user-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 200px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        #user-dropdown.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-home text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-gray-800">HOME</span>
+                        <span class="text-xs text-gray-500 block -mt-1">Bất động sản</span>
+                    </div>
+                </a>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- User Info (Hiển thị khi đã đăng nhập) -->
+                    <div id="user-info-container" class="relative" style="display: none;">
+                        <button id="user-info-btn" class="flex items-center gap-2 px-3 py-2 rounded-full hover:bg-gray-100 transition-colors">
+                            <div id="user-avatar" class="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-sm font-medium">U</div>
+                            <span id="user-name" class="text-sm font-medium text-gray-700">User</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="user-dropdown" class="py-2">
+                            <a href="user/dashboard.html" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">
+                                <i class="fas fa-user w-4"></i>
+                                <span class="text-sm">Tài khoản của tôi</span>
+                            </a>
+                            <a href="user/post-property.html" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">
+                                <i class="fas fa-plus-circle w-4"></i>
+                                <span class="text-sm">Đăng tin</span>
+                            </a>
+                            <hr class="my-2 border-gray-100">
+                            <button id="logout-btn" class="w-full flex items-center gap-3 px-4 py-2 text-red-600 hover:bg-red-50 transition-colors">
+                                <i class="fas fa-sign-out-alt w-4"></i>
+                                <span class="text-sm font-medium">Đăng xuất</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Login Button (Hiển thị khi chưa đăng nhập) -->
+                    <button id="login-btn" class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg font-medium text-sm hover:from-orange-600 hover:to-orange-700 transition-all shadow-md hover:shadow-lg">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Đăng nhập</span>
+                    </button>
+
+                    <!-- Post Property Button -->
+                    <a href="user/post-property.html" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-gray-800 text-white rounded-lg font-medium text-sm hover:bg-gray-900 transition-colors">
+                        <i class="fas fa-plus"></i>
+                        <span>Đăng tin</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <div class="text-center">
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">Chào mừng đến với HOME</h1>
+            <p class="text-gray-600 mb-8">Nhấn nút "Đăng nhập" để trải nghiệm</p>
+            
+            <!-- Demo Info -->
+            <div class="bg-orange-50 border border-orange-200 rounded-xl p-6 max-w-md mx-auto">
+                <h3 class="font-semibold text-orange-800 mb-3">Tài khoản demo:</h3>
+                <div class="text-left text-sm space-y-2 text-orange-700">
+                    <p><i class="fas fa-user w-5"></i> <strong>Username:</strong> user</p>
+                    <p><i class="fas fa-lock w-5"></i> <strong>Password:</strong> 123456</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="auth-modal-overlay">
+        <div class="auth-modal">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-5 relative">
+                <button class="auth-modal-close absolute right-4 top-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 class="text-xl font-bold text-white pr-8">Đăng nhập tài khoản</h2>
+                <p class="text-white/80 text-sm mt-1">Chào mừng bạn quay lại!</p>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6">
+                <!-- Message -->
+                <div id="auth-message"></div>
+
+                <!-- Form -->
+                <form id="auth-form" class="space-y-4">
+                    <!-- Username -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Tên đăng nhập</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" id="username" 
+                                class="auth-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-200 transition-all"
+                                placeholder="Nhập tên đăng nhập" required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="password" 
+                                class="auth-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-200 transition-all"
+                                placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me + Forgot -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="remember-me" class="w-4 h-4 accent-orange-500">
+                            <span class="text-sm text-gray-600">Ghi nhớ đăng nhập</span>
+                        </label>
+                        <a href="#" class="text-sm text-orange-600 hover:text-orange-700 hover:underline">Quên mật khẩu?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="auth-submit-btn" 
+                        class="auth-submit-btn w-full py-3 px-6 rounded-lg text-white font-semibold text-base mt-2">
+                        Đăng nhập
+                    </button>
+                </form>
+
+                <!-- Register Link -->
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Chưa có tài khoản?
+                        <a href="#" class="text-orange-600 font-semibold hover:underline">Đăng ký ngay</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,482 @@
+ /* Responsive Design Styles */
+
+/* Mobile First Approach */
+
+/* Base styles for mobile devices */
+.container {
+    padding: 0 15px;
+}
+
+/* Header responsive styles */
+.header-top {
+    padding: 10px 0;
+}
+
+.logo h1 {
+    font-size: 20px;
+}
+
+.header-actions {
+    gap: 5px;
+}
+
+.btn {
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+.btn-search {
+    padding: 10px 20px;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+.nav-menu {
+    display: none;
+}
+
+/* Hero section responsive */
+.hero-content h1 {
+    font-size: 32px;
+}
+
+.hero-content p {
+    font-size: 16px;
+}
+
+.search-bar {
+    padding: 20px;
+}
+
+.search-group {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-group select,
+.search-group input {
+    min-width: 100%;
+}
+
+/* Quick categories responsive */
+.quick-categories h2 {
+    font-size: 24px;
+}
+
+.category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    padding: 20px;
+}
+
+.category-card i {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.category-card span {
+    font-size: 16px;
+}
+
+/* Property grid responsive - Mobile (below 480px) */
+@media (max-width: 480px) {
+    .property-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .property-card {
+        width: 100%;
+        margin-bottom: 0;
+    }
+    
+    .property-image {
+        height: 180px;
+    }
+}
+
+/* Property grid responsive */
+.property-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.property-card {
+    margin-bottom: 20px;
+    width: calc(50% - 10px);
+    max-width: none;
+}
+
+.property-image {
+    height: 180px;
+}
+
+/* Project grid responsive */
+.project-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.project-image {
+    height: 180px;
+}
+
+/* News grid responsive */
+.news-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.news-image {
+    height: 180px;
+}
+
+/* Footer responsive */
+.footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.footer-section h3 {
+    font-size: 16px;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.social-icons {
+    justify-content: center;
+}
+
+/* Tablet styles (768px and up) */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .header-top {
+        padding: 15px 0;
+    }
+    
+    .logo h1 {
+        font-size: 24px;
+    }
+    
+    .nav-menu {
+        display: flex;
+    }
+    
+    .hero-content h1 {
+        font-size: 40px;
+    }
+    
+    .hero-content p {
+        font-size: 18px;
+    }
+    
+    .search-bar {
+        padding: 25px;
+    }
+    
+    .search-group {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .search-group select,
+    .search-group input {
+        min-width: 150px;
+    }
+    
+    .search-group input {
+        flex: 1;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+    
+    .category-card {
+        padding: 25px;
+    }
+    
+    .category-card i {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+    
+    .category-card span {
+        font-size: 16px;
+    }
+    
+    /* Property grid - 2 columns on tablet */
+    .property-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+    
+    .property-card {
+        width: calc(50% - 13px);
+        margin-bottom: 0;
+    }
+    
+    .property-image {
+        height: 200px;
+    }
+    
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .project-image {
+        height: 200px;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .news-image {
+        height: 200px;
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+/* Desktop styles (1024px and up) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    .logo h1 {
+        font-size: 28px;
+    }
+    
+    .hero-content h1 {
+        font-size: 48px;
+    }
+    
+    .hero-content p {
+        font-size: 20px;
+    }
+    
+    .search-bar {
+        padding: 30px;
+    }
+    
+    .search-group {
+        gap: 20px;
+    }
+    
+    .search-group select,
+    .search-group input {
+        min-width: 200px;
+    }
+    
+    .search-group input {
+        flex: 2;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    .category-card {
+        padding: 30px;
+    }
+    
+    .category-card i {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    
+    .category-card span {
+        font-size: 18px;
+    }
+    
+    /* Property grid - 3 columns on desktop */
+    .property-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+    
+    .property-card {
+        width: calc(33.333% - 20px);
+        margin-bottom: 0;
+    }
+    
+    .property-image {
+        height: 220px;
+    }
+    
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .project-image {
+        height: 220px;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    
+    .news-image {
+        height: 220px;
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+/* Large desktop styles (1400px and up) */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .hero-content h1 {
+        font-size: 56px;
+    }
+    
+    .search-bar {
+        max-width: 1000px;
+    }
+    
+    .property-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .header,
+    .footer,
+    .btn,
+    .search-bar {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    a {
+        color: black;
+        text-decoration: none;
+    }
+    
+    .property-card,
+    .project-card,
+    .news-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000;
+        --text-light: #000;
+        --shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .btn-outline {
+        border: 3px solid var(--primary-color);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark mode support - Disabled for white background theme */
+/* @media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #e0e0e0;
+        --text-light: #b0b0b0;
+        --border-color: #444;
+        --light-color: #f8f9fa;
+        --dark-color: #1a202c;
+    }
+    
+    body {
+        background-color: #f1f5f9;
+        color: var(--text-color);
+    }
+    
+    .quick-categories,
+    .featured-properties,
+    .featured-projects,
+    .news-section {
+        background-color: #ffffff;
+    }
+    
+    .property-card,
+    .project-card,
+    .news-card,
+    .category-card {
+        background-color: #ffffff;
+        border-color: #e2e8f0;
+    }
+    
+    .search-bar {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+    }
+    
+    .search-group select,
+    .search-group input {
+        background-color: #ffffff;
+        border-color: #e2e8f0;
+        color: var(--text-color);
+    }
+    
+    .footer {
+        background-color: #1a202c;
+    }
+} */
